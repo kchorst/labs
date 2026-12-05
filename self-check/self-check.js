@@ -187,6 +187,10 @@
     addPage();
     byId("suggestions-heading").focus();
   });
+  byId("follow-up-link").addEventListener("click", event => {
+    event.preventDefault();
+    byId("checklist-heading").focus();
+  });
   byId("older-details").addEventListener("invalid", () => { byId("older-details").open = true; }, true);
   moreButton.addEventListener("click", addPage);
   byId("clear-btn").addEventListener("click", () => {
