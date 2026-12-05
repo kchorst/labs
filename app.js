@@ -2,10 +2,10 @@
   const CLUE_POINTS = [100, 75, 50, 25, 10];
   const WRONG_PENALTY = 5;
   const QUESTION_KEYS = [
-    { key: "q1_context", short: "Q1 Context" },
-    { key: "q2_actor", short: "Q2 Actor" },
-    { key: "q3_activity", short: "Q3 Activity" },
-    { key: "q4_exposure", short: "Q4 Exposure" }
+    { key: "q1_context", short: "1. Where?" },
+    { key: "q2_actor", short: "2. Who?" },
+    { key: "q3_activity", short: "3. Doing What?" },
+    { key: "q4_exposure", short: "4. What's Exposed?" }
   ];
 
   const state = {
@@ -29,8 +29,8 @@
     nextClueBtn: document.getElementById("next-clue-btn"),
     resetCaseBtn: document.getElementById("reset-case-btn"),
     lockedBadges: document.getElementById("locked-badges"),
-    mobileQTabs: document.getElementById("mobile-q-tabs"),
-    questionsGrid: document.getElementById("questions-grid"),
+    qStepperTabs: document.getElementById("q-stepper-tabs"),
+    questionsStage: document.getElementById("questions-stage"),
     evaluationPanel: document.getElementById("evaluation-panel"),
     evalScoreBadge: document.getElementById("eval-score-badge"),
     evalBody: document.getElementById("eval-body"),
@@ -171,7 +171,7 @@
         : "Final Clue Revealed (5/5)";
     } else {
       els.nextClueBtn.disabled = false;
-      els.nextClueBtn.textContent = `Next Clue (${clueNum}/5)`;
+      els.nextClueBtn.textContent = `Reveal Clue ${clueNum + 1} of 5`;
     }
   }
 
@@ -191,14 +191,12 @@
 
   function renderQuestions() {
     const c = currentCase();
-    els.mobileQTabs.innerHTML = "";
-    els.questionsGrid.innerHTML = "";
+    els.qStepperTabs.innerHTML = "";
+    els.questionsStage.innerHTML = "";
 
     QUESTION_KEYS.forEach(({ key, short }) => {
-      const q = c.questions[key];
       const qs = state.qState[key];
 
-      // Mobile tab button
       const tabBtn = document.createElement("button");
       tabBtn.type = "button";
       tabBtn.className = "q-tab-btn";
@@ -209,70 +207,79 @@
         state.activeMobileTab = key;
         renderQuestions();
       });
-      els.mobileQTabs.appendChild(tabBtn);
-
-      // Question card
-      const card = document.createElement("article");
-      card.className = "question-card";
-      if (qs.solved) card.classList.add("is-solved");
-      if (qs.lockedUntilNextClue) card.classList.add("is-locked-round");
-      if (key !== state.activeMobileTab) card.classList.add("mobile-hidden");
-
-      const header = document.createElement("div");
-      header.className = "q-header";
-      const keySpan = document.createElement("span");
-      keySpan.className = "q-key";
-      keySpan.textContent = short;
-      const statusSpan = document.createElement("span");
-      statusSpan.className = "q-status";
-      statusSpan.textContent = qs.lockedUntilNextClue
-        ? "Locked until next clue"
-        : "Optional on this clue";
-      header.append(keySpan, statusSpan);
-
-      const prompt = document.createElement("p");
-      prompt.className = "q-prompt";
-      prompt.textContent = q.prompt;
-
-      const optionsDiv = document.createElement("div");
-      optionsDiv.className = "options-list";
-
-      q.options.forEach((optText, idx) => {
-        const optBtn = document.createElement("button");
-        optBtn.type = "button";
-        optBtn.className = "option-btn";
-        optBtn.textContent = optText;
-        if (qs.selectedOption === idx) optBtn.classList.add("selected");
-        if (qs.wrongOptions.includes(idx)) optBtn.classList.add("wrong");
-        optBtn.disabled = qs.solved || qs.lockedUntilNextClue || qs.wrongOptions.includes(idx);
-
-        optBtn.addEventListener("click", () => {
-          qs.selectedOption = idx;
-          renderQuestions();
-        });
-        optionsDiv.appendChild(optBtn);
-      });
-
-      const footer = document.createElement("div");
-      footer.className = "q-footer";
-
-      const lockBtn = document.createElement("button");
-      lockBtn.type = "button";
-      lockBtn.className = "btn btn-primary";
-      lockBtn.textContent = "Lock In";
-      lockBtn.disabled = qs.solved || qs.lockedUntilNextClue || qs.selectedOption === null;
-      lockBtn.addEventListener("click", () => lockInGuess(key));
-
-      const feedback = document.createElement("span");
-      feedback.className = "q-feedback";
-      if (qs.lockedUntilNextClue) {
-        feedback.textContent = `-5 pts · Reveal next clue to retry`;
-      }
-
-      footer.append(lockBtn, feedback);
-      card.append(header, prompt, optionsDiv, footer);
-      els.questionsGrid.appendChild(card);
+      els.qStepperTabs.appendChild(tabBtn);
     });
+
+    const activeMeta = QUESTION_KEYS.find(({ key }) => key === state.activeMobileTab) || QUESTION_KEYS[0];
+    const q = c.questions[activeMeta.key];
+    const qs = state.qState[activeMeta.key];
+
+    if (qs.solved) {
+      const doneCard = document.createElement("div");
+      doneCard.className = "question-card";
+      doneCard.innerHTML = `<p class="q-prompt">${activeMeta.short} — Solved!</p><p class="hint">Answer: <strong>${q.options[q.correct]}</strong> (+${qs.points} pts at Clue ${qs.solvedClue})</p>`;
+      els.questionsStage.appendChild(doneCard);
+      return;
+    }
+
+    const card = document.createElement("article");
+    card.className = "question-card";
+    if (qs.lockedUntilNextClue) card.classList.add("is-locked-round");
+
+    const header = document.createElement("div");
+    header.className = "q-header";
+    const keySpan = document.createElement("span");
+    keySpan.className = "q-key";
+    keySpan.textContent = activeMeta.short;
+    const statusSpan = document.createElement("span");
+    statusSpan.className = "q-status";
+    statusSpan.textContent = qs.lockedUntilNextClue
+      ? "Locked until next clue"
+      : "Optional on this clue";
+    header.append(keySpan, statusSpan);
+
+    const prompt = document.createElement("p");
+    prompt.className = "q-prompt";
+    prompt.textContent = q.prompt;
+
+    const optionsDiv = document.createElement("div");
+    optionsDiv.className = "options-list";
+
+    q.options.forEach((optText, idx) => {
+      const optBtn = document.createElement("button");
+      optBtn.type = "button";
+      optBtn.className = "option-btn";
+      optBtn.textContent = optText;
+      if (qs.selectedOption === idx) optBtn.classList.add("selected");
+      if (qs.wrongOptions.includes(idx)) optBtn.classList.add("wrong");
+      optBtn.disabled = qs.solved || qs.lockedUntilNextClue || qs.wrongOptions.includes(idx);
+
+      optBtn.addEventListener("click", () => {
+        qs.selectedOption = idx;
+        renderQuestions();
+      });
+      optionsDiv.appendChild(optBtn);
+    });
+
+    const footer = document.createElement("div");
+    footer.className = "q-footer";
+
+    const lockBtn = document.createElement("button");
+    lockBtn.type = "button";
+    lockBtn.className = "btn btn-primary";
+    lockBtn.textContent = "Lock In Guess";
+    lockBtn.disabled = qs.solved || qs.lockedUntilNextClue || qs.selectedOption === null;
+    lockBtn.addEventListener("click", () => lockInGuess(activeMeta.key));
+
+    const feedback = document.createElement("span");
+    feedback.className = "q-feedback";
+    if (qs.lockedUntilNextClue) {
+      feedback.textContent = "-5 pts · Reveal next clue to retry";
+    }
+
+    footer.append(lockBtn, feedback);
+    card.append(header, prompt, optionsDiv, footer);
+    els.questionsStage.appendChild(card);
   }
 
   function renderEvaluation() {
