@@ -814,3 +814,226 @@ h1 {
     width: 100%;
   }
 }
+/* Four Guesses play area. The self-check keeps its own page layout. */
+.four-guesses [hidden] {
+  display: none;
+}
+
+.four-guesses .container {
+  max-width: 760px;
+}
+
+.four-guesses .site-header {
+  padding-block: 1.1rem;
+}
+
+.four-guesses .site-header h1 {
+  margin-block: 0 0.4rem;
+}
+
+.four-guesses .game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.four-guesses .game-controls .hint:empty {
+  display: none;
+}
+
+.four-guesses .play-panel {
+  padding: clamp(0.65rem, 3vw, 1.25rem);
+}
+
+.four-guesses .play-panel .panel-header {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+}
+
+.four-guesses .current-clue {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.four-guesses .earlier-details summary,
+.four-guesses .doors-summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.four-guesses .earlier-details ol {
+  margin-block: 0 0.65rem;
+  padding-inline-start: 1.6rem;
+}
+
+.four-guesses .earlier-details li + li {
+  margin-top: 0.4rem;
+}
+
+.four-guesses .play-instructions {
+  margin: 0.65rem 0 0.5rem;
+}
+
+.four-guesses .guess-layout {
+  display: grid;
+  grid-template-columns: minmax(4rem, 20%) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.4rem, 2vw, 1rem);
+}
+
+.four-guesses .q-stepper-tabs,
+.four-guesses .options-list {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+}
+
+.four-guesses .q-tab-btn {
+  padding-inline: 0.25rem;
+  min-height: 48px;
+}
+
+.four-guesses .q-prompt {
+  margin-bottom: 0.45rem;
+  font-size: 1rem;
+}
+
+.four-guesses .option-btn {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.four-guesses .option-btn.correct {
+  opacity: 1;
+  border-color: #86efac;
+  background: var(--success-bg);
+}
+
+.four-guesses .option-btn.wrong {
+  opacity: 1;
+}
+
+.four-guesses .guess-feedback {
+  margin: 0.65rem 0;
+}
+
+.four-guesses .guess-feedback:empty {
+  margin: 0.35rem 0;
+}
+
+.four-guesses .eval-item p {
+  margin-block: 0.25rem;
+}
+
+.four-guesses .eval-body > p {
+  margin: 0;
+}
+
+.four-guesses .doors-drawer {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 420px) {
+  .four-guesses .container {
+    width: calc(100% - 1rem);
+  }
+
+  .four-guesses .top-nav-inner {
+    flex-wrap: wrap;
+  }
+
+  .four-guesses .eval-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.four-guesses .related-projects {
+  border-top: 1px solid var(--border);
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+.four-guesses .related-projects h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.four-guesses .related-projects ul {
+  padding-inline-start: 1.2rem;
+}
+
+.four-guesses .related-projects li + li {
+  margin-top: 0.5rem;
+}
+
+/* Online ID Check uses the same narrow site frame as Four Guesses. */
+.id-check [hidden] {
+  display: none;
+}
+
+.id-check .container {
+  max-width: 760px;
+}
+
+.id-check .site-header {
+  padding-block: 1.1rem;
+}
+
+.id-check .site-header h1,
+.id-check .panel h2 {
+  margin-block: 0 0.4rem;
+}
+
+.id-check .panel h2 {
+  font-size: 1.15rem;
+}
+
+.id-check .panel > p {
+  margin-block: 0.5rem 0.75rem;
+}
+
+.id-check .older-details {
+  margin-block: 0.6rem;
+}
+
+.id-check .older-details summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.id-check .id-check-actions {
+  margin-top: 0.75rem;
+}
+
+.id-check .dork-info {
+  flex-basis: 100%;
+}
+
+.id-check .dork-info > * {
+  margin-block: 0 0.3rem;
+}
+
+.id-check .dork-actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.id-check .dork-actions > .btn {
+  min-height: 48px;
+}
+
+@media (max-width: 420px) {
+  .id-check .container {
+    width: calc(100% - 1rem);
+  }
+
+  .id-check .panel {
+    padding: 0.8rem;
+  }
+}

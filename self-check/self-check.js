@@ -1,201 +1,216 @@
 (() => {
+  const PAGE_SIZE = 20;
   const CHECKLIST = [
-    "Review top 20 search results for your full name and request removal of outdated data-broker listings.",
-    "Check whether your primary username links anonymous/hobby accounts back to your professional identity.",
-    "Audit public PDFs, resumes, and slide decks for embedded author metadata and local file paths.",
-    "Verify that work/client email domains are not exposed in public breach dumps or code commit histories.",
-    "Disable automatic Bluetooth/Wi-Fi probing on mobile devices when commuting or visiting sensitive sites.",
-    "Separate personal, financial, and public-facing accounts with unique aliases and a password manager."
+    "Compare a result with details you recognize before deciding it refers to you.",
+    "If you can still sign in to an old account, review what’s public and remove details you no longer want listed.",
+    "For a record you can’t edit yourself, look for the site’s correction or removal contact."
   ];
-
-  const els = {
-    consent: document.getElementById("consent-checkbox"),
-    form: document.getElementById("self-check-form"),
-    name: document.getElementById("sc-name"),
-    handle: document.getElementById("sc-handle"),
-    email: document.getElementById("sc-email"),
-    location: document.getElementById("sc-location"),
-    generateBtn: document.getElementById("generate-btn"),
-    clearBtn: document.getElementById("clear-btn"),
-    dorksPanel: document.getElementById("dorks-panel"),
-    dorkList: document.getElementById("dork-list"),
-    checklistItems: document.getElementById("checklist-items"),
-    checklistProgress: document.getElementById("checklist-progress"),
-    copyChecklistBtn: document.getElementById("copy-checklist-btn"),
-    printBtn: document.getElementById("print-btn"),
-    checklistStatus: document.getElementById("checklist-status")
+  const byId = id => document.getElementById(id);
+  const form = byId("self-check-form");
+  const consent = byId("consent-checkbox");
+  const searchList = byId("search-list");
+  const resultsPanel = byId("suggestions-panel");
+  const moreButton = byId("more-searches-btn");
+  const fields = {
+    name: "sc-name", formerName: "sc-former-name", email: "sc-email",
+    oldEmail: "sc-old-email", handle: "sc-handle", oldHandle: "sc-old-handle",
+    school: "sc-school", location: "sc-location", year: "sc-year"
   };
+  let suggestions = [];
+  let shown = 0;
 
-  const checkedState = CHECKLIST.map(() => false);
-
-  function buildQueries() {
-    const name = els.name.value.trim();
-    const handle = els.handle.value.trim().replace(/^@/, "");
-    const email = els.email.value.trim();
-    const loc = els.location.value.trim();
-    const queries = [];
-
-    if (name) {
-      queries.push({
-        title: "Exact Name Footprint",
-        query: loc ? `"${name}" "${loc}"` : `"${name}"`
-      });
-      queries.push({
-        title: "Public Documents & Resumes (PDF/DOCX)",
-        query: `"${name}" (filetype:pdf OR filetype:docx OR filetype:xlsx)`
-      });
-      queries.push({
-        title: "Data Broker & People-Search Exposure",
-        query: `"${name}" (site:whitepages.com OR site:spokeo.com OR site:beenverified.com OR site:radaris.com)`
-      });
-    }
-
-    if (handle) {
-      queries.push({
-        title: "Cross-Platform Handle Reuse",
-        query: `"${handle}" (site:github.com OR site:reddit.com OR site:x.com OR site:linkedin.com)`
-      });
-    }
-
-    if (email) {
-      queries.push({
-        title: "Public Email Mentions & Pastes",
-        query: `"${email}"`
-      });
-    }
-
-    if (name && handle) {
-      queries.push({
-        title: "Name-to-Handle Correlation Check",
-        query: `"${name}" "${handle}"`
-      });
-    }
-
-    return queries;
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
   }
 
-  function renderDorks(queries) {
-    els.dorkList.innerHTML = "";
-    if (queries.length === 0) {
-      els.dorksPanel.classList.add("hidden");
-      return;
-    }
-
-    els.dorksPanel.classList.remove("hidden");
-    queries.forEach(({ title, query }) => {
-      const card = document.createElement("div");
-      card.className = "dork-card";
-
-      const info = document.createElement("div");
-      info.className = "dork-info";
-      const t = document.createElement("div");
-      t.className = "dork-title";
-      t.textContent = title;
-      const q = document.createElement("div");
-      q.className = "dork-query";
-      q.textContent = query;
-      info.append(t, q);
-
-      const actions = document.createElement("div");
-      actions.className = "dork-actions";
-
-      const openLink = document.createElement("a");
-      openLink.className = "btn btn-primary";
-      openLink.href = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
-      openLink.target = "_blank";
-      openLink.rel = "noopener noreferrer";
-      openLink.textContent = "Open";
-
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "btn btn-secondary";
-      copyBtn.textContent = "Copy";
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(query);
-          copyBtn.textContent = "Copied";
-          setTimeout(() => {
-            copyBtn.textContent = "Copy";
-          }, 1500);
-        } catch {
-          copyBtn.textContent = "Copy failed";
-        }
-      });
-
-      actions.append(openLink, copyBtn);
-      card.append(info, actions);
-      els.dorkList.appendChild(card);
-    });
+  function clean(value) {
+    return value.replace(/[“”"]/g, "").replace(/\s+/g, " ").trim();
   }
 
-  function renderChecklist() {
-    els.checklistItems.innerHTML = "";
-    CHECKLIST.forEach((text, idx) => {
-      const row = document.createElement("label");
-      row.className = "check-row";
-      const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.checked = checkedState[idx];
-      cb.addEventListener("change", () => {
-        checkedState[idx] = cb.checked;
-        updateChecklistProgress();
-      });
-      const span = document.createElement("span");
-      span.textContent = text;
-      row.append(cb, span);
-      els.checklistItems.appendChild(row);
-    });
-    updateChecklistProgress();
+  function readInputs() {
+    return Object.fromEntries(Object.entries(fields).map(([key, id]) => {
+      const value = clean(byId(id).value);
+      return [key, key === "handle" || key === "oldHandle" ? value.replace(/^@+/, "") : value];
+    }));
   }
 
-  function updateChecklistProgress() {
-    const done = checkedState.filter(Boolean).length;
-    els.checklistProgress.textContent = `${done} / ${CHECKLIST.length} completed`;
+  function quoted(value) {
+    return `"${value}"`;
   }
 
-  function syncGenerateState() {
-    const hasInput =
-      els.name.value.trim() ||
-      els.handle.value.trim() ||
-      els.email.value.trim();
-    els.generateBtn.disabled = !(els.consent.checked && hasInput);
+  function anyOf(values) {
+    const phrases = Array.from(new Set(values.filter(Boolean)), quoted);
+    if (phrases.length < 2) return phrases[0] || "";
+    return `(${phrases.join(" OR ")})`;
   }
 
-  els.consent.addEventListener("change", syncGenerateState);
-  [els.name, els.handle, els.email, els.location].forEach((input) => {
-    input.addEventListener("input", syncGenerateState);
-  });
+  function buildSuggestions(input) {
+    const names = anyOf([input.name, input.formerName]);
+    const emails = anyOf([input.email, input.oldEmail]);
+    const handles = anyOf([input.handle, input.oldHandle]);
+    const schools = anyOf((input.school || "").split(",").map(clean).slice(0, 4));
+    const year = Number(input.year);
+    const startedEarly = year >= 1980 && year <= 2005;
+    const popularityRank = { universal: 5, high: 4, medium: 2, low: 0 };
 
-  els.form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!els.consent.checked) return;
-    const queries = buildQueries();
-    renderDorks(queries);
-  });
+    return ID_CHECK_SITES.map(site => {
+      const category = site.category || "";
+      const education = /academic|education|edtech/i.test(category) || /^classmates/i.test(site.name);
+      const handleSite = !education && (site.handlePreferred || /social|community|forum|gaming|pioneer|legacy|tech|personal|creator|photo/i.test(category));
+      const publicRecords = /record|local/i.test(category);
+      const scoped = site.host ? `site:${site.host}` : quoted(site.name);
+      const identifier = (handleSite && handles) || names || handles || emails;
+      const clue = names && identifier === names && ((education && schools) || (publicRecords && input.location && quoted(input.location)));
+      const query = [scoped, identifier, clue].filter(Boolean).join(" ");
 
-  els.clearBtn.addEventListener("click", () => {
-    els.name.value = "";
-    els.handle.value = "";
-    els.email.value = "";
-    els.location.value = "";
-    els.dorksPanel.classList.add("hidden");
-    els.dorkList.innerHTML = "";
-    syncGenerateState();
-  });
+      let priority = (popularityRank[site.popularity] || 0) + Number(Boolean(site.host)) * 2;
+      if (education && schools) priority += 9;
+      if (handleSite && handles) priority += 3;
+      if (publicRecords && input.location) priority += 3;
+      if (site.legacy) priority += startedEarly ? 8 : (input.oldHandle ? 3 : 0);
 
-  els.copyChecklistBtn.addEventListener("click", async () => {
-    const lines = CHECKLIST.map((item, idx) => `[${checkedState[idx] ? "x" : " "}] ${item}`);
-    const report = `Online Identity Self-Check Summary\n${lines.join("\n")}`;
+      let reason = category;
+      if (education && schools && names) reason = "Your name and school";
+      else if (site.legacy && startedEarly) reason = "An older platform to consider";
+      else if (handleSite && handles) reason = "A place to look for your username";
+      if (!site.host) reason = [reason, "Searches for the platform by name"].filter(Boolean).join(" · ");
+      return { name: site.name, query, priority, reason };
+    }).sort((first, second) => second.priority - first.priority || first.name.localeCompare(second.name));
+  }
+
+  function directSearches(input) {
+    const names = anyOf([input.name, input.formerName]);
+    const schools = anyOf(input.school.split(",").map(clean).slice(0, 4));
+    return [
+      { name: "Exact email addresses", query: anyOf([input.email, input.oldEmail]) },
+      { name: "Exact usernames", query: anyOf([input.handle, input.oldHandle]) },
+      { name: "Name and location", query: names && input.location && `${names} ${quoted(input.location)}` },
+      { name: "Name and school", query: names && schools && `${names} ${schools}` }
+    ].filter(search => search.query);
+  }
+
+  async function copy(text, status, button) {
     try {
-      await navigator.clipboard.writeText(report);
-      els.checklistStatus.textContent = "Checklist copied to clipboard.";
+      await navigator.clipboard.writeText(text);
+      status.textContent = "Copied.";
     } catch {
-      els.checklistStatus.textContent = "Clipboard unavailable; use Print / Save as PDF.";
+      status.textContent = "Copy unavailable. Select the text to copy it manually.";
     }
+    button.focus({ preventScroll: true });
+  }
+
+  function searchCard(suggestion, sample = false) {
+    const card = element("article", "", "dork-card");
+    const info = element("div", "", "dork-info");
+    const query = element("p", suggestion.query, "dork-query");
+    info.append(element("h3", suggestion.name, "dork-title"));
+    if (suggestion.reason) info.append(element("p", suggestion.reason, "search-reason hint"));
+    info.append(query);
+    card.append(info);
+
+    if (!sample) {
+      const actions = element("div", "", "dork-actions");
+      const open = element("a", "Open search", "btn btn-primary");
+      const url = new URL("https://duckduckgo.com/");
+      url.searchParams.set("q", suggestion.query);
+      open.href = url.href;
+      open.target = "_blank";
+      open.rel = "noopener noreferrer";
+      open.setAttribute("aria-label", `Open search for ${suggestion.name} in a new tab`);
+      const button = element("button", "Copy", "btn btn-secondary");
+      button.type = "button";
+      button.setAttribute("aria-label", `Copy search for ${suggestion.name}`);
+      const status = element("span", "", "hint");
+      status.setAttribute("role", "status");
+      button.addEventListener("click", () => copy(suggestion.query, status, button));
+      actions.append(open, button, status);
+      card.append(actions);
+    }
+    return card;
+  }
+
+  function addPage() {
+    const page = suggestions.slice(shown, shown + PAGE_SIZE);
+    searchList.append(...page.map(suggestion => searchCard(suggestion)));
+    shown += page.length;
+    byId("suggestions-count").textContent = `Showing ${shown} of ${suggestions.length} suggested searches. The first 20 are ranked for your details.`;
+    moreButton.hidden = shown >= suggestions.length;
+    if (shown === suggestions.length && document.activeElement === moreButton) {
+      searchList.lastElementChild.querySelector("a").focus();
+    }
+  }
+
+  function clearResults() {
+    suggestions = [];
+    shown = 0;
+    resultsPanel.hidden = true;
+    searchList.replaceChildren();
+    byId("direct-searches").replaceChildren();
+  }
+
+  function updateForm() {
+    const { name, formerName, email, oldEmail, handle, oldHandle } = readInputs();
+    byId("generate-btn").disabled = !consent.checked || ![name, formerName, email, oldEmail, handle, oldHandle].some(Boolean);
+    clearResults();
+  }
+
+  byId("example-btn").addEventListener("click", event => {
+    const panel = byId("example-panel");
+    panel.hidden = !panel.hidden;
+    event.currentTarget.setAttribute("aria-expanded", String(!panel.hidden));
+    if (panel.hidden) return;
+    const examples = buildSuggestions({ oldHandle: "cedar-kite-demo", year: "2002" });
+    const legacy = examples.filter(site => ["LiveJournal", "Blogger"].includes(site.name));
+    byId("example-searches").replaceChildren(...legacy.map(site => searchCard(site, true)));
   });
 
-  els.printBtn.addEventListener("click", () => window.print());
+  byId("own-check-btn").addEventListener("click", () => byId(fields.name).focus());
+  form.addEventListener("input", updateForm);
+  form.addEventListener("change", updateForm);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (byId("generate-btn").disabled || !form.reportValidity()) return;
+    const input = readInputs();
+    suggestions = buildSuggestions(input);
+    const direct = directSearches(input);
+    byId("direct-searches").replaceChildren(...direct.map(suggestion => searchCard(suggestion)));
+    byId("direct-searches").hidden = direct.length === 0;
+    shown = 0;
+    searchList.replaceChildren();
+    resultsPanel.hidden = false;
+    addPage();
+    byId("suggestions-heading").focus();
+  });
+  byId("older-details").addEventListener("invalid", () => { byId("older-details").open = true; }, true);
+  moreButton.addEventListener("click", addPage);
+  byId("clear-btn").addEventListener("click", () => {
+    form.reset();
+    byId("older-details").open = false;
+    updateForm();
+    byId(fields.name).focus();
+  });
 
-  renderChecklist();
-  syncGenerateState();
+  const checks = CHECKLIST.map(text => {
+    const label = element("label", "", "check-row");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    label.append(checkbox, element("span", text));
+    byId("checklist-items").append(label);
+    return checkbox;
+  });
+  function updateChecklist() {
+    const completed = checks.filter(checkbox => checkbox.checked).length;
+    byId("checklist-progress").textContent = `${completed} / ${checks.length} done`;
+  }
+  byId("checklist-items").addEventListener("change", updateChecklist);
+  byId("copy-checklist-btn").addEventListener("click", event => {
+    const lines = CHECKLIST.map((text, index) => `[${checks[index].checked ? "x" : " "}] ${text}`);
+    copy(`Online ID Check checklist\n${lines.join("\n")}`, byId("checklist-status"), event.currentTarget);
+  });
+  byId("print-btn").addEventListener("click", () => window.print());
+  updateForm();
+  updateChecklist();
 })();

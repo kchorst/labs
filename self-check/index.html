@@ -3,116 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:;">
-  <title>Online Identity Self-Check v2 — Client-Side OSINT Audit</title>
-  <meta name="description" content="Pure client-side search dork generator and digital footprint self-audit checklist. Zero server logging, zero tracking.">
-  <link rel="stylesheet" href="../styles.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none';">
+  <title>Online ID Check | kchorst Labs</title>
+  <meta name="description" content="Get suggested searches for old accounts and other places your information may still appear online.">
+  <link rel="stylesheet" href="../styles.css?v=4">
 </head>
-<body>
+<body class="id-check">
   <nav class="top-nav" aria-label="Site navigation">
     <div class="container top-nav-inner">
-      <a class="nav-home" href="https://kchorst.com" rel="noopener">&larr; kchorst.com</a>
+      <a class="nav-home" href="https://kchorst.com">← kchorst.com</a>
       <div class="nav-links">
         <a class="nav-link" href="../">Four Guesses</a>
-        <a class="nav-link active" href="./">Identity Self-Check</a>
-        <a class="nav-link" href="https://github.com/kchorst/labs" rel="noopener">GitHub</a>
+        <a class="nav-link active" aria-current="page" href="./">Online ID Check</a>
+        <a class="nav-link" href="https://github.com/kchorst/labs" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </nav>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-badge">KCHORST LABS &middot; 100% CLIENT-SIDE</span>
-        <h1>Online Identity Self-Check</h1>
-        <p class="subtitle">Generate targeted search queries locally in your browser to audit what your public footprint exposes.</p>
-      </div>
+    <div class="container">
+      <h1>Online ID Check</h1>
+      <p class="subtitle">What could someone find from an old username, email, or school you attended? Get suggested searches for places your information may still appear.</p>
     </div>
   </header>
 
   <main class="container main-layout">
-    <section class="panel no-print" aria-labelledby="policy-heading">
-      <div class="panel-header">
-        <h2 id="policy-heading">Self-Audit Policy &amp; Privacy Guarantee</h2>
-        <span class="tier-badge">Zero Server Logging</span>
-      </div>
-      <div class="consent-banner">
-        <p>
-          <strong>Pure Client-Side Execution:</strong> All search queries and checklist items are generated locally in your browser.
-          Nothing you type is transmitted to any server, stored in cookies, or saved to a database.
-        </p>
-        <p>
-          <strong>Self-Audit Restriction:</strong> This tool is designed strictly for personal identity self-audits.
-          Do not input third-party non-public personal information without documented consent.
-        </p>
-        <label class="consent-label">
-          <input type="checkbox" id="consent-checkbox">
-          <span>I confirm I am auditing my own public footprint (or have documented consent).</span>
-        </label>
+    <section class="panel no-print" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <p>Enter one detail to start. Add older details if you remember them. The check puts likely places near the top and shows you the exact searches. You decide which ones to open and whether the results actually refer to you.</p>
+      <button id="example-btn" class="btn btn-secondary" type="button" aria-expanded="false" aria-controls="example-panel">Try an example</button>
+      <div id="example-panel" hidden>
+        <p>Imagine you went online in 2002 and used the made-up username <strong>cedar-kite-demo</strong>. The year brings older platforms into the suggestions. The username goes into the search.</p>
+        <div id="example-searches" class="dork-list"></div>
+        <p>For your own check, open a search only after reviewing the terms. Then look for signs that a result really refers to you, such as a photo, a matching handle, or context you recognize.</p>
+        <button id="own-check-btn" class="btn btn-primary" type="button">Start my check</button>
       </div>
     </section>
 
     <section class="panel no-print" aria-labelledby="inputs-heading">
-      <div class="panel-header">
-        <h2 id="inputs-heading">1. Identifiers to Audit (Optional Fields)</h2>
-        <span class="hint">Fill in only what you want to check</span>
-      </div>
-      <form id="self-check-form">
+      <h2 id="inputs-heading">Start with one detail</h2>
+      <p class="hint" id="privacy-note">Labs prepares searches in this browser without saving your entries. Opening a search sends the visible terms to DuckDuckGo.</p>
+      <form id="self-check-form" autocomplete="off" aria-describedby="privacy-note">
         <div class="form-grid">
           <div class="field">
-            <label for="sc-name">Full Name or Alias</label>
-            <input id="sc-name" type="text" placeholder='e.g. Jane Doe' autocomplete="off">
+            <label for="sc-name">Full name or alias</label>
+            <input id="sc-name" type="text" maxlength="120">
           </div>
           <div class="field">
-            <label for="sc-handle">Primary Username / Handle</label>
-            <input id="sc-handle" type="text" placeholder="e.g. jdoe_dev" autocomplete="off">
+            <label for="sc-email">Email address</label>
+            <input id="sc-email" type="email" maxlength="254">
           </div>
           <div class="field">
-            <label for="sc-email">Email Address (or Domain)</label>
-            <input id="sc-email" type="text" placeholder="e.g. jane@example.com" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="sc-location">City / Employer / Keyword</label>
-            <input id="sc-location" type="text" placeholder="e.g. Seattle" autocomplete="off">
+            <label for="sc-handle">Username</label>
+            <input id="sc-handle" type="text" maxlength="100" autocapitalize="none">
           </div>
         </div>
-        <div class="clue-actions" style="margin-top: 0.9rem;">
-          <button id="generate-btn" class="btn btn-primary" type="submit" disabled>Generate Audit Queries</button>
-          <button id="clear-btn" class="btn btn-secondary" type="button">Clear Inputs</button>
+        <details id="older-details" class="older-details">
+          <summary>Add older details</summary>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sc-former-name">Former name</label>
+              <input id="sc-former-name" type="text" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="sc-old-email">Old email address</label>
+              <input id="sc-old-email" type="email" maxlength="254">
+            </div>
+            <div class="field">
+              <label for="sc-old-handle">Old username</label>
+              <input id="sc-old-handle" type="text" maxlength="100" autocapitalize="none">
+            </div>
+            <div class="field">
+              <label for="sc-school">School or schools</label>
+              <input id="sc-school" type="text" maxlength="240" placeholder="Separate schools with commas">
+            </div>
+            <div class="field">
+              <label for="sc-location">Hometown or city</label>
+              <input id="sc-location" type="text" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="sc-year">Year you first went online</label>
+              <input id="sc-year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 2002" aria-describedby="year-note">
+              <span class="hint" id="year-note">Used to rank suggestions.</span>
+            </div>
+          </div>
+        </details>
+        <label class="consent-label">
+          <input type="checkbox" id="consent-checkbox">
+          <span>I’m using my own information.</span>
+        </label>
+        <div class="clue-actions id-check-actions">
+          <button id="generate-btn" class="btn btn-primary" type="submit" disabled>Suggest searches</button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">Clear details</button>
         </div>
       </form>
     </section>
 
-    <section id="dorks-panel" class="panel hidden" aria-labelledby="dorks-heading" aria-live="polite">
-      <div class="panel-header">
-        <h2 id="dorks-heading">2. Generated Search Queries (Dorks)</h2>
-        <span class="hint">Click Open to run directly in DuckDuckGo, or Copy to inspect</span>
-      </div>
-      <div id="dork-list" class="dork-list"></div>
+    <section id="suggestions-panel" class="panel no-print" aria-labelledby="suggestions-heading" hidden>
+      <h2 id="suggestions-heading" tabindex="-1">Suggested searches</h2>
+      <p class="hint">Read the terms before opening a search. Searches can miss private, deleted, or unindexed pages.</p>
+      <div id="direct-searches" class="dork-list" hidden></div>
+      <p class="hint" id="suggestions-count" role="status"></p>
+      <div id="search-list" class="dork-list"></div>
+      <button id="more-searches-btn" class="btn btn-secondary id-check-actions" type="button">Show more platforms</button>
     </section>
 
     <section class="panel" aria-labelledby="checklist-heading">
       <div class="panel-header">
-        <h2 id="checklist-heading">3. Deterministic Remediation Checklist</h2>
-        <span id="checklist-progress" class="tier-badge">0 / 6 completed</span>
+        <h2 id="checklist-heading">What to do with what you find</h2>
+        <span id="checklist-progress" class="hint"></span>
       </div>
       <div id="checklist-items" class="checklist-items"></div>
-      <div class="eval-actions no-print" style="margin-top: 1rem;">
-        <button id="copy-checklist-btn" class="btn btn-primary" type="button">Copy Checklist Summary</button>
-        <button id="print-btn" class="btn btn-secondary" type="button">Print / Save as PDF</button>
-        <a class="btn btn-secondary" href="../">Play Four Guesses &rarr;</a>
+      <div class="eval-actions no-print">
+        <button id="copy-checklist-btn" class="btn btn-secondary" type="button">Copy checklist</button>
+        <button id="print-btn" class="btn btn-secondary" type="button">Print checklist</button>
+        <a class="btn btn-secondary" href="../">Play Four Guesses</a>
       </div>
-      <p id="checklist-status" class="hint copy-status" aria-live="polite"></p>
+      <p id="checklist-status" class="hint copy-status" role="status"></p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Static client-side utility &middot; Zero tracking, zero cookies, zero backend.</p>
-      <p><a href="https://kchorst.com" rel="noopener">kchorst.com</a> &middot; <a href="https://github.com/kchorst/labs" rel="noopener">Source</a></p>
-    </div>
-  </footer>
-
-  <script src="self-check.js"></script>
+  <footer class="site-footer"><div class="container"><a href="https://github.com/kchorst/labs">Source on GitHub</a></div></footer>
+  <script src="sites-db.js?v=1"></script>
+  <script src="self-check.js?v=3"></script>
 </body>
 </html>
