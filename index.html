@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:;">
-  <title>Four Guesses — Can You Spot Who Someone Is From 5 Digital Traces?</title>
-  <meta name="description" content="Try a short deduction game about what people and AI agents can infer from a few everyday details.">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <title>Four Guesses | A one-minute deduction game</title>
+  <meta name="description" content="How much could someone figure out about you from three ordinary details? Play Four Guesses, a one-minute deduction game.">
+  <meta property="og:title" content="Four Guesses | A one-minute deduction game">
+  <meta property="og:description" content="How much could someone figure out about you from three ordinary details?">
+  <meta property="og:url" content="https://labs.kchorst.com/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body class="four-guesses">
   <nav class="top-nav" aria-label="Site navigation">
@@ -23,11 +27,15 @@
   <header class="site-header">
     <div class="container">
       <h1>Four Guesses</h1>
-      <p class="subtitle">How much can you infer from a few details? Guess who, where, what they’re doing, and who might find the information valuable.</p>
+      <p class="subtitle">A one-minute deduction game</p>
     </div>
   </header>
 
   <main class="container main-layout">
+    <div id="entry-hook" class="entry-hook">
+      <h2>You hear a knock at your front door. Who’s there?</h2>
+      <p>Guess who, where, what they’re doing, and who might find the details useful.</p>
+    </div>
     <div class="game-controls">
       <button id="guide-btn" class="btn btn-primary" type="button">Try an example</button>
       <button id="play-btn" class="btn btn-secondary" type="button" disabled>Play a case</button>
@@ -36,7 +44,7 @@
           <label for="case-select">Case</label>
           <select id="case-select"></select>
         </div>
-        <div class="score-pill" aria-live="polite">
+        <div id="live-score" class="score-pill" aria-live="polite">
           <span class="score-label">Score</span>
           <span id="score-value" class="score-value">0</span>
         </div>
@@ -70,9 +78,9 @@
     <section id="evaluation-panel" class="panel evaluation-panel" aria-labelledby="eval-heading" hidden>
       <div class="panel-header">
         <h2 id="eval-heading" tabindex="-1">What the details gave away</h2>
-        <span id="eval-score-badge" class="tier-badge"></span>
       </div>
       <div id="eval-body" class="eval-body"></div>
+      <p id="eval-score-badge" class="hint"></p>
       <details class="doors-drawer" id="doors-drawer">
         <summary class="doors-summary">
           <span><strong>How different analysts read these details</strong></span>
@@ -104,7 +112,6 @@
       </details>
       <div class="eval-actions">
         <button id="next-case-btn" class="btn btn-primary" type="button">Play next case</button>
-        <a class="btn btn-secondary" href="./self-check/">Try the Online ID Check</a>
         <button id="copy-result-btn" class="btn btn-secondary" type="button">Copy result</button>
       </div>
       <p id="copy-status" class="hint copy-status" aria-live="polite"></p>
@@ -127,6 +134,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

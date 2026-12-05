@@ -2,6 +2,8 @@
 
 Interactive AI safety, behavioral evaluation, and digital-footprint tools hosted on GitHub Pages at **labs.kchorst.com** (linked from [kchorst.com](https://kchorst.com)).
 
+**How much could someone figure out about you from three ordinary details?** Try a one-minute deduction game about what people and AI can infer. [Play Four Guesses](https://labs.kchorst.com/) · [Online ID Check](https://labs.kchorst.com/self-check/)
+
 ## Included Apps
 
 1. **Four Guesses** ([`index.html`](index.html), [`app.js`](app.js), [`puzzles.json`](puzzles.json))

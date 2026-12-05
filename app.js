@@ -47,7 +47,7 @@
   };
 
   const ids = [
-    "guide-btn", "play-btn", "case-controls", "load-status", "case-select", "score-value",
+    "entry-hook", "guide-btn", "play-btn", "case-controls", "load-status", "case-select", "live-score", "score-value",
     "play-panel", "case-heading", "clue-step-label", "current-clue", "earlier-details", "clues-list",
     "next-clue-btn", "finish-case-btn", "reset-case-btn", "q-stepper-tabs", "questions-stage", "guess-feedback",
     "evaluation-panel", "eval-heading", "eval-score-badge", "eval-body", "copy-result-btn",
@@ -90,8 +90,10 @@
       }]))
     };
     ui["play-panel"].hidden = false;
+    ui["entry-hook"].hidden = true;
     ui["evaluation-panel"].hidden = true;
     ui["case-controls"].hidden = isExample;
+    ui["live-score"].hidden = isExample;
     ui["guide-btn"].hidden = isExample;
     ui["play-btn"].hidden = !isExample;
     ui["earlier-details"].open = false;
@@ -224,7 +226,21 @@
       grid.append(item);
     }
     const correct = Object.values(round.answers).filter(answer => answer.solvedAt !== null).length;
-    const summary = element("p", `You got ${correct} of 4 right after seeing ${round.clueIndex + 1} of ${puzzle.clues.length} details.`);
+    const summary = element("p", `You got ${correct} of 4 right after seeing ${round.clueIndex + 1} of ${puzzle.clues.length} details.`, "hint");
+    const who = round.answers.q2_actor;
+    const reveal = isExample
+      ? who.solvedAt === 2
+        ? "You guessed Amazon after hearing a phone camera click. That was a good guess. It still could have been Mom."
+        : who.solvedAt !== null
+          ? `You guessed Amazon on detail ${who.solvedAt + 1}. A phone camera click made delivery more plausible, but Mom could have taken a photo of your gift.`
+          : "It was the Amazon driver. A phone camera click pointed toward a delivery, but Mom could have taken a photo of your gift."
+      : `The case answer to “Who?” was ${puzzle.questions.q2_actor.options[puzzle.questions.q2_actor.correct]}. ${correct} of your 4 guesses matched the case answers.`;
+    const openingResult = element("p", reveal, "debrief-result");
+    const bridge = element("p", "An AI agent can infer things from a few details too, and it can guess wrong. Assume anything you paste into it could become public someday.");
+    const action = element("p", "");
+    action.append(element("strong", "Before your next AI prompt, remove one private detail it doesn’t need."));
+    const idCheck = element("a", "Try the Online ID Check", "btn btn-primary debrief-link");
+    idCheck.href = "./self-check/";
     const trace = element("details", "", "earlier-details");
     const fullTrace = element("ol", "");
     fullTrace.append(...puzzle.clues.map(text => element("li", text)));
@@ -243,10 +259,15 @@
       element("p", "And the AI can infer things you never typed. Give it a few dates, a location, and a work schedule, and it may guess who you are or when your home will be empty. You just did something similar in this game."),
       closing
     );
-    ui["eval-body"].replaceChildren(summary, grid, trace, takeaway);
-    if (puzzle.mitigation) ui["eval-body"].append(element("p", puzzle.mitigation, "mitigation-box"));
-    ui["eval-body"].append(privacyLesson);
+    const caseAnswers = element("details", "", "earlier-details");
+    caseAnswers.append(element("summary", "See all four answers"), summary, grid, trace);
+    if (!isExample) caseAnswers.append(takeaway);
+    if (puzzle.mitigation) caseAnswers.append(element("p", puzzle.mitigation, "mitigation-box"));
+    const privacyDetails = element("details", "", "earlier-details");
+    privacyDetails.append(element("summary", "Why this matters when you share data"), privacyLesson);
+    ui["eval-body"].replaceChildren(openingResult, bridge, action, idCheck, caseAnswers, privacyDetails);
     ui["eval-score-badge"].hidden = isExample;
+    ui["live-score"].hidden = true;
     ui["eval-score-badge"].textContent = `Score: ${round.score} / 400`;
     ui["score-value"].textContent = String(round.score);
     ui["doors-drawer"].hidden = !puzzle.lenses;
@@ -256,7 +277,8 @@
     ui["next-case-btn"].disabled = cases.length === 0;
     ui["play-panel"].hidden = true;
     ui["evaluation-panel"].hidden = false;
-    ui["eval-heading"].focus();
+    ui["eval-heading"].focus({ preventScroll: true });
+    ui["evaluation-panel"].scrollIntoView({ block: "start", behavior: "instant" });
   }
 
   async function copyResult() {

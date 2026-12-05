@@ -842,6 +842,28 @@ h1 {
   display: none;
 }
 
+.four-guesses .entry-hook h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  line-height: 1.25;
+}
+
+.four-guesses .entry-hook p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.four-guesses .debrief-result {
+  font-weight: 600;
+}
+
+.four-guesses .debrief-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .four-guesses .play-panel {
   padding: clamp(0.65rem, 3vw, 1.25rem);
 }
