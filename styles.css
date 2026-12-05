@@ -195,7 +195,8 @@ h1 {
   font-weight: 600;
 }
 
-.hint, .case-meta {
+.hint,
+.case-meta {
   font-size: 0.82rem;
   color: var(--muted);
 }
@@ -676,7 +677,8 @@ h1 {
   outline-offset: 1px;
 }
 
-.dork-list, .checklist-items {
+.dork-list,
+.checklist-items {
   display: grid;
   gap: 0.65rem;
 }
@@ -743,9 +745,13 @@ h1 {
     background: #ffffff;
     color: #000000;
   }
-  .top-nav, .site-footer, .no-print {
+
+  .top-nav,
+  .site-footer,
+  .no-print {
     display: none !important;
   }
+
   .panel {
     border: 1px solid #cccccc;
     background: #ffffff;

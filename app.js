@@ -66,7 +66,7 @@
     state.clueIndex = 0;
     state.score = 0;
     state.evalScrolled = false;
-    els.copyStatus.textContent = "";
+    if (els.copyStatus) els.copyStatus.textContent = "";
     initQuestionState();
     els.caseSelect.value = String(index);
     renderAll();
@@ -354,7 +354,7 @@
 
   async function bootstrap() {
     try {
-      const res = await fetch("puzzles.json", { cache: "no-store" });
+      const res = await fetch("puzzles.json?v=2", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.cases = data.cases || [];
