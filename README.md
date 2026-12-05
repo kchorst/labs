@@ -9,9 +9,9 @@ Interactive AI safety, behavioral evaluation, and digital-footprint tools hosted
 
 ## How visitors enter and leave
 
-The [portfolio](https://kchorst.github.io/) and [main site](https://kchorst.com/) are entry points for visitors who have never seen the tools. Their links describe the experience before the visitor taps. Shared Labs links use the same plain-language descriptions as the landing pages. The guided examples let visitors get started on a phone with a fictional case.
+The visitor journey starts before either tool opens. The [portfolio](https://kchorst.github.io/) puts both links together near the top so visitors can see how the game and the check relate. The [WordPress homepage](https://kchorst.com/) uses the same game setup and calls the form Online ID Check. Its links open in the same tab so the browser’s Back button returns visitors to the homepage. Shared Labs links use preview descriptions that match the landing pages. Once visitors arrive, both tools offer a fictional example as a first step on a phone.
 
-Four Guesses ends with an explanation, one practical privacy action, and a link to the Online ID Check. The check builds search links in the browser without saving form entries. Opening a search sends the displayed terms to DuckDuckGo. Visitors can use the checklist to confirm a match, review what an old account makes public, or find the site’s correction or removal contact.
+Four Guesses ends with an explanation, one practical privacy action, and a link to the Online ID Check. The check builds search links in the browser without saving form entries. Opening a search sends the displayed terms to DuckDuckGo. Once the suggestions appear, the follow-up link jumps directly to the checklist. Visitors can use it to confirm a match, review what an old account makes public, or find the site’s correction or removal contact. They can copy or print it, return to the game, or clear their entries and suggestions.
 
 The game lives in [`app.js`](app.js) and [`puzzles.json`](puzzles.json). The check lives in [`self-check/`](self-check/) and uses a catalog of 463 platform names. The first 20 suggestions are ranked using the details the visitor enters. For platforms without a known domain, the search includes the platform name.
 
