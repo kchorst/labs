@@ -7,9 +7,10 @@ Interactive AI safety, behavioral evaluation, and digital-footprint tools hosted
 1. **Four Guesses** ([`index.html`](index.html), [`app.js`](app.js), [`puzzles.json`](puzzles.json))
    - A deterministic, zero-backend behavioral deduction game demonstrating how fragmented, individually innocuous digital traces accumulate into identifiable profiles.
    - Includes progressive 5-clue reveal, four analytical **Doors** (perspective lenses), actionable mitigations, and zero-tracking clipboard result sharing.
-2. **Online Identity Self-Check v2** ([`self-check/index.html`](self-check/index.html), [`self-check/self-check.js`](self-check/self-check.js))
-   - Pure client-side OSINT search-dork generator and deterministic remediation checklist with print-to-PDF support.
-   - Enforces an explicit self-audit consent check and transmits zero data to any server.
+2. **Online ID Check** ([`self-check/index.html`](self-check/index.html), [`self-check/self-check.js`](self-check/self-check.js))
+   - Walks first-time visitors through a fictional example, then prepares suggested searches from a catalog of 463 platform names. The first 20 are ranked using the details the visitor chooses to enter.
+   - Labs builds the search links in the browser and keeps form entries out of persistent storage. Visitors can inspect the exact query before opening it in DuckDuckGo and decide whether results refer to them.
+   - The catalog contains platform names, categories, and domain hints from the legacy catalog and mappings. Entries without a domain hint use the platform name as a search term.
 
 ## Why Static-Only (Threat Model & Design Rationale)
 

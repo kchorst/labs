@@ -970,3 +970,70 @@ h1 {
 .four-guesses .related-projects li + li {
   margin-top: 0.5rem;
 }
+
+/* Online ID Check uses the same narrow site frame as Four Guesses. */
+.id-check [hidden] {
+  display: none;
+}
+
+.id-check .container {
+  max-width: 760px;
+}
+
+.id-check .site-header {
+  padding-block: 1.1rem;
+}
+
+.id-check .site-header h1,
+.id-check .panel h2 {
+  margin-block: 0 0.4rem;
+}
+
+.id-check .panel h2 {
+  font-size: 1.15rem;
+}
+
+.id-check .panel > p {
+  margin-block: 0.5rem 0.75rem;
+}
+
+.id-check .older-details {
+  margin-block: 0.6rem;
+}
+
+.id-check .older-details summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.id-check .id-check-actions {
+  margin-top: 0.75rem;
+}
+
+.id-check .dork-info {
+  flex-basis: 100%;
+}
+
+.id-check .dork-info > * {
+  margin-block: 0 0.3rem;
+}
+
+.id-check .dork-actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.id-check .dork-actions > .btn {
+  min-height: 48px;
+}
+
+@media (max-width: 420px) {
+  .id-check .container {
+    width: calc(100% - 1rem);
+  }
+
+  .id-check .panel {
+    padding: 0.8rem;
+  }
+}

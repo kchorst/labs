@@ -6,16 +6,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:;">
   <title>Four Guesses — Can You Spot Who Someone Is From 5 Digital Traces?</title>
   <meta name="description" content="Try a short deduction game about what people and AI agents can infer from a few everyday details.">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="four-guesses">
   <nav class="top-nav" aria-label="Site navigation">
     <div class="container top-nav-inner">
       <a class="nav-home" href="https://kchorst.com" rel="noopener">&larr; kchorst.com</a>
       <div class="nav-links">
-        <a class="nav-link active" href="./">Four Guesses</a>
-        <a class="nav-link" href="./self-check/">Identity Self-Check</a>
-        <a class="nav-link" href="https://github.com/kchorst/labs" rel="noopener">GitHub</a>
+        <a class="nav-link active" href="./" aria-current="page">Four Guesses</a>
+        <a class="nav-link" href="./self-check/">Online ID Check</a>
+        <a class="nav-link" href="https://github.com/kchorst/labs" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </nav>
@@ -104,6 +104,7 @@
       </details>
       <div class="eval-actions">
         <button id="next-case-btn" class="btn btn-primary" type="button">Play next case</button>
+        <a class="btn btn-secondary" href="./self-check/">Try the Online ID Check</a>
         <button id="copy-result-btn" class="btn btn-secondary" type="button">Copy result</button>
       </div>
       <p id="copy-status" class="hint copy-status" aria-live="polite"></p>
