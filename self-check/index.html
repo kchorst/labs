@@ -6,6 +6,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none';">
   <title>Online ID Check | kchorst Labs</title>
   <meta name="description" content="Get suggested searches for old accounts and other places your information may still appear online.">
+  <meta property="og:title" content="Online ID Check | kchorst Labs">
+  <meta property="og:description" content="What could someone find from an old username or email? Try an example and get suggested searches to review.">
+  <meta property="og:url" content="https://labs.kchorst.com/self-check/">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="../styles.css?v=4">
 </head>
 <body class="id-check">
@@ -101,18 +105,19 @@
 
     <section id="suggestions-panel" class="panel no-print" aria-labelledby="suggestions-heading" hidden>
       <h2 id="suggestions-heading" tabindex="-1">Suggested searches</h2>
-      <p class="hint">Read the terms before opening a search. Searches can miss private, deleted, or unindexed pages.</p>
+      <p class="hint">Start with a search you recognize and review the terms before opening it. When you’re ready, <a href="#checklist-heading">go to the follow-up checklist</a>.</p>
       <div id="direct-searches" class="dork-list" hidden></div>
       <p class="hint" id="suggestions-count" role="status"></p>
       <div id="search-list" class="dork-list"></div>
       <button id="more-searches-btn" class="btn btn-secondary id-check-actions" type="button">Show more platforms</button>
     </section>
 
-    <section class="panel" aria-labelledby="checklist-heading">
+    <section id="checklist-panel" class="panel" aria-labelledby="checklist-heading" hidden>
       <div class="panel-header">
-        <h2 id="checklist-heading">What to do with what you find</h2>
+        <h2 id="checklist-heading" tabindex="-1">What to do with what you find</h2>
         <span id="checklist-progress" class="hint"></span>
       </div>
+      <p class="hint">Searches can miss private, deleted, or unindexed pages. If you find a match, use the checklist to decide what to do next.</p>
       <div id="checklist-items" class="checklist-items"></div>
       <div class="eval-actions no-print">
         <button id="copy-checklist-btn" class="btn btn-secondary" type="button">Copy checklist</button>
@@ -124,6 +129,6 @@
   </main>
   <footer class="site-footer"><div class="container"><a href="https://github.com/kchorst/labs">Source on GitHub</a></div></footer>
   <script src="sites-db.js?v=1"></script>
-  <script src="self-check.js?v=3"></script>
+  <script src="self-check.js?v=4"></script>
 </body>
 </html>

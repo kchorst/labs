@@ -2,17 +2,18 @@
 
 Interactive AI safety, behavioral evaluation, and digital-footprint tools hosted on GitHub Pages at **labs.kchorst.com** (linked from [kchorst.com](https://kchorst.com)).
 
-**How much could someone figure out about you from three ordinary details?** Try a one-minute deduction game about what people and AI can infer. [Play Four Guesses](https://labs.kchorst.com/) · [Online ID Check](https://labs.kchorst.com/self-check/)
+## Try the tools
 
-## Included Apps
+- **[Four Guesses](https://labs.kchorst.com/)** starts with a knock at the door. Try a guided example or play a case. Reveal more details, make four kinds of guesses, and see what the clues supported. The results explain how the same kind of inference can happen when people or AI see a few ordinary details.
+- **[Online ID Check](https://labs.kchorst.com/self-check/)** lets you try a fictional example before entering a name, username, or email of your own. The page ranks suggested searches and shows the exact terms. You choose which searches to open and decide whether any result refers to you. The follow-up checklist is available after suggestions appear and can be copied or printed.
 
-1. **Four Guesses** ([`index.html`](index.html), [`app.js`](app.js), [`puzzles.json`](puzzles.json))
-   - A deterministic, zero-backend behavioral deduction game demonstrating how fragmented, individually innocuous digital traces accumulate into identifiable profiles.
-   - Includes progressive 5-clue reveal, four analytical **Doors** (perspective lenses), actionable mitigations, and zero-tracking clipboard result sharing.
-2. **Online ID Check** ([`self-check/index.html`](self-check/index.html), [`self-check/self-check.js`](self-check/self-check.js))
-   - Walks first-time visitors through a fictional example, then prepares suggested searches from a catalog of 463 platform names. The first 20 are ranked using the details the visitor chooses to enter.
-   - Labs builds the search links in the browser and keeps form entries out of persistent storage. Visitors can inspect the exact query before opening it in DuckDuckGo and decide whether results refer to them.
-   - The catalog contains platform names, categories, and domain hints from the legacy catalog and mappings. Entries without a domain hint use the platform name as a search term.
+## How visitors enter and leave
+
+The [portfolio](https://kchorst.github.io/) and [main site](https://kchorst.com/) are entry points for visitors who have never seen the tools. Their links describe the experience before the visitor taps. Shared Labs links use the same plain-language descriptions as the landing pages. The guided examples let visitors get started on a phone with a fictional case.
+
+Four Guesses ends with an explanation, one practical privacy action, and a link to the Online ID Check. The check builds search links in the browser without saving form entries. Opening a search sends the displayed terms to DuckDuckGo. Visitors can use the checklist to confirm a match, review what an old account makes public, or find the site’s correction or removal contact.
+
+The game lives in [`app.js`](app.js) and [`puzzles.json`](puzzles.json). The check lives in [`self-check/`](self-check/) and uses a catalog of 463 platform names. The first 20 suggestions are ranked using the details the visitor enters. For platforms without a known domain, the search includes the platform name.
 
 ## Why Static-Only (Threat Model & Design Rationale)
 
@@ -40,3 +41,7 @@ Run the automated puzzle validator and unit tests:
 python scripts/validate_puzzles.py puzzles.json
 python -m unittest discover -s tests -v
 ```
+
+## License
+
+The repository’s source code is licensed under [PolyForm Noncommercial 1.0.0](LICENSE.md).

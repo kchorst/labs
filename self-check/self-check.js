@@ -10,6 +10,7 @@
   const consent = byId("consent-checkbox");
   const searchList = byId("search-list");
   const resultsPanel = byId("suggestions-panel");
+  const checklistPanel = byId("checklist-panel");
   const moreButton = byId("more-searches-btn");
   const fields = {
     name: "sc-name", formerName: "sc-former-name", email: "sc-email",
@@ -147,6 +148,7 @@
     suggestions = [];
     shown = 0;
     resultsPanel.hidden = true;
+    checklistPanel.hidden = true;
     searchList.replaceChildren();
     byId("direct-searches").replaceChildren();
   }
@@ -181,6 +183,7 @@
     shown = 0;
     searchList.replaceChildren();
     resultsPanel.hidden = false;
+    checklistPanel.hidden = false;
     addPage();
     byId("suggestions-heading").focus();
   });
