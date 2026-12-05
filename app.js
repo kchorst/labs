@@ -223,17 +223,29 @@
       item.append(element("strong", label), element("p", question.options[question.correct]), element("span", result, "hint"));
       grid.append(item);
     }
-    const reflection = element("p", isExample ? puzzle.mitigation :
-      "You inferred things the details never stated outright. AI agents can do the same with information you share, including when the inference is wrong.", "mitigation-box");
     const correct = Object.values(round.answers).filter(answer => answer.solvedAt !== null).length;
     const summary = element("p", `You got ${correct} of 4 right after seeing ${round.clueIndex + 1} of ${puzzle.clues.length} details.`);
     const trace = element("details", "", "earlier-details");
     const fullTrace = element("ol", "");
     fullTrace.append(...puzzle.clues.map(text => element("li", text)));
     trace.append(element("summary", "Read all the case details"), fullTrace);
-    const guardrails = element("p", "Share only what the task needs. Remove unrelated personal details from files and messages, and verify an agent’s assumptions before it acts.");
-    ui["eval-body"].replaceChildren(summary, grid, trace, takeaway, reflection, guardrails);
-    if (!isExample && puzzle.mitigation) ui["eval-body"].append(element("p", puzzle.mitigation, "mitigation-box"));
+    const privacyLesson = element("div", "", "takeaway-box");
+    const opening = element("p", "");
+    opening.append(
+      element("strong", "If you put it in an email, upload it online, or paste it into an AI agent, assume it could become public someday."),
+      " A private chat can feel like a conversation behind closed doors. One forwarded email, shared transcript, or leaked account can change who gets to see it."
+    );
+    const closing = element("p", "");
+    closing.append(element("strong", "Before you hit Send, ask yourself if you’d be okay seeing this on someone else’s screen."),
+      " If your next prompt includes a customer’s name, try ‘Customer A.’ Remove any other identifying details the task doesn’t need.");
+    privacyLesson.append(
+      opening,
+      element("p", "And the AI can infer things you never typed. Give it a few dates, a location, and a work schedule, and it may guess who you are or when your home will be empty. You just did something similar in this game."),
+      closing
+    );
+    ui["eval-body"].replaceChildren(summary, grid, trace, takeaway);
+    if (puzzle.mitigation) ui["eval-body"].append(element("p", puzzle.mitigation, "mitigation-box"));
+    ui["eval-body"].append(privacyLesson);
     ui["eval-score-badge"].hidden = isExample;
     ui["eval-score-badge"].textContent = `Score: ${round.score} / 400`;
     ui["score-value"].textContent = String(round.score);
