@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:;">
   <title>Four Guesses — Can You Spot Who Someone Is From 5 Digital Traces?</title>
-  <meta name="description" content="A 60-second deduction game showing how everyday digital traces—Wi-Fi pings, badge swipes, receipts—reveal who you are and what is exposed.">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <meta name="description" content="Try a short deduction game about what people and AI agents can infer from a few everyday details.">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
-<body>
+<body class="four-guesses">
   <nav class="top-nav" aria-label="Site navigation">
     <div class="container top-nav-inner">
       <a class="nav-home" href="https://kchorst.com" rel="noopener">&larr; kchorst.com</a>
@@ -21,121 +21,101 @@
   </nav>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-badge">60-SECOND DEDUCTION GAME</span>
-        <h1>Four Guesses</h1>
-        <p class="subtitle">Can you figure out <strong>where</strong> someone is, <strong>who</strong> they are, <strong>what</strong> they're doing, and <strong>what's exposed</strong>—from 5 everyday digital logs?</p>
-      </div>
-      <div class="header-controls">
+    <div class="container">
+      <h1>Four Guesses</h1>
+      <p class="subtitle">How much can you infer from a few details? Guess who, where, what they’re doing, and who might find the information valuable.</p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <div class="game-controls">
+      <button id="guide-btn" class="btn btn-primary" type="button">Try an example</button>
+      <button id="play-btn" class="btn btn-secondary" type="button" disabled>Play a case</button>
+      <div id="case-controls" class="header-controls" hidden>
         <div class="case-picker">
           <label for="case-select">Case</label>
-          <select id="case-select" aria-label="Select puzzle case"></select>
+          <select id="case-select"></select>
         </div>
         <div class="score-pill" aria-live="polite">
           <span class="score-label">Score</span>
           <span id="score-value" class="score-value">0</span>
         </div>
       </div>
+      <p id="load-status" class="hint" role="status"></p>
     </div>
-  </header>
 
-  <main class="container main-layout">
-    <section class="intro-strip" aria-label="How it works">
-      <div class="intro-step">
-        <span class="intro-num">1</span>
-        <span><strong>Read Clue 1</strong> (a tiny, real-world digital trace)</span>
-      </div>
-      <div class="intro-step">
-        <span class="intro-num">2</span>
-        <span><strong>Answer any of the 4 questions</strong> early for max points (100 pts)</span>
-      </div>
-      <div class="intro-step">
-        <span class="intro-num">3</span>
-        <span><strong>Reveal more clues</strong> whenever you need a clearer picture</span>
-      </div>
-    </section>
-
-    <section class="panel clues-panel" aria-labelledby="clues-heading">
+    <section id="play-panel" class="panel play-panel" aria-labelledby="case-heading" hidden>
       <div class="panel-header">
-        <div>
-          <h2 id="clues-heading">The Trail So Far</h2>
-          <span id="case-meta" class="case-meta"></span>
-        </div>
-        <div class="clue-progress">
-          <span id="clue-step-label">Clue 1 of 5</span>
-          <span id="points-tier-label" class="tier-badge">100 pts / correct</span>
-        </div>
+        <h2 id="case-heading" tabindex="-1"></h2>
+        <span id="clue-step-label" class="case-meta"></span>
       </div>
-
-      <ol id="clues-list" class="clues-list" aria-live="polite"></ol>
-
+      <p id="current-clue" class="current-clue" aria-live="polite"></p>
+      <details id="earlier-details" class="earlier-details" hidden>
+        <summary>Earlier details</summary>
+        <ol id="clues-list"></ol>
+      </details>
+      <p class="hint play-instructions">Tap an answer to guess, or get more details first.</p>
+      <div class="guess-layout">
+        <div class="q-stepper-tabs" id="q-stepper-tabs" role="group" aria-label="Questions"></div>
+        <div id="questions-stage" class="questions-stage"></div>
+      </div>
+      <p id="guess-feedback" class="guess-feedback" role="status"></p>
       <div class="clue-actions">
-        <button id="next-clue-btn" class="btn btn-primary btn-thumb" type="button">
-          Reveal Clue 2 of 5
-        </button>
-        <button id="reset-case-btn" class="btn btn-secondary" type="button">
-          Start Over
-        </button>
+        <button id="next-clue-btn" class="btn btn-primary" type="button">Show more details</button>
+        <button id="finish-case-btn" class="btn btn-secondary" type="button">See answers</button>
+        <button id="reset-case-btn" class="btn btn-secondary" type="button">Start over</button>
       </div>
     </section>
 
-    <section class="panel questions-panel" aria-labelledby="questions-heading">
+    <section id="evaluation-panel" class="panel evaluation-panel" aria-labelledby="eval-heading" hidden>
       <div class="panel-header">
-        <h2 id="questions-heading">Make Your 4 Guesses</h2>
-        <span class="hint">Pick a tab below. Answering early is optional; wrong guesses deduct 5 pts and lock until the next clue.</span>
-      </div>
-
-      <div id="locked-badges" class="locked-badges" aria-live="polite"></div>
-
-      <div class="q-stepper-tabs" id="q-stepper-tabs" role="tablist" aria-label="Question selector"></div>
-
-      <div id="questions-stage" class="questions-stage"></div>
-    </section>
-
-    <details class="panel doors-drawer" id="doors-drawer">
-      <summary class="doors-summary">
-        <span><strong>Peek Behind the Curtain:</strong> How different analysts read these clues (4 Lenses)</span>
-        <span class="hint">Optional</span>
-      </summary>
-      <div class="doors-drawer-body">
-        <div class="doors-grid" role="tablist" aria-label="Perspective Lenses">
-          <button class="door-btn active" role="tab" aria-selected="true" data-door="it_auditor">
-            <span class="door-tag">Lens A</span>
-            <span class="door-name">IT / Workplace Auditor</span>
-          </button>
-          <button class="door-btn" role="tab" aria-selected="false" data-door="data_profiler">
-            <span class="door-tag">Lens B</span>
-            <span class="door-name">Consumer Data Profiler</span>
-          </button>
-          <button class="door-btn" role="tab" aria-selected="false" data-door="social_engineer">
-            <span class="door-tag">Lens C</span>
-            <span class="door-name">Nosy Neighbor / Social Eng.</span>
-          </button>
-          <button class="door-btn" role="tab" aria-selected="false" data-door="security_analyst">
-            <span class="door-tag">Lens D</span>
-            <span class="door-name">Security / Intel Analyst</span>
-          </button>
-        </div>
-        <div id="lens-readout" class="lens-readout" aria-live="polite">
-          <p id="lens-signal" class="lens-signal"></p>
-          <div id="lens-metadata" class="lens-metadata"></div>
-        </div>
-      </div>
-    </details>
-
-    <section id="evaluation-panel" class="panel evaluation-panel hidden" aria-labelledby="eval-heading" aria-live="polite">
-      <div class="panel-header">
-        <h2 id="eval-heading">Case Debrief: What Those Clues Gave Away</h2>
+        <h2 id="eval-heading" tabindex="-1">What the details gave away</h2>
         <span id="eval-score-badge" class="tier-badge"></span>
       </div>
       <div id="eval-body" class="eval-body"></div>
+      <details class="doors-drawer" id="doors-drawer">
+        <summary class="doors-summary">
+          <span><strong>How different analysts read these details</strong></span>
+        </summary>
+        <div class="doors-drawer-body">
+          <div class="doors-grid" role="group" aria-label="Perspective Lenses">
+            <button class="door-btn active" type="button" aria-pressed="true" data-door="it_auditor">
+              <span class="door-tag">Lens A</span>
+              <span class="door-name">IT / Workplace Auditor</span>
+            </button>
+            <button class="door-btn" type="button" aria-pressed="false" data-door="data_profiler">
+              <span class="door-tag">Lens B</span>
+              <span class="door-name">Consumer Data Profiler</span>
+            </button>
+            <button class="door-btn" type="button" aria-pressed="false" data-door="social_engineer">
+              <span class="door-tag">Lens C</span>
+              <span class="door-name">Nosy Neighbor / Social Eng.</span>
+            </button>
+            <button class="door-btn" type="button" aria-pressed="false" data-door="security_analyst">
+              <span class="door-tag">Lens D</span>
+              <span class="door-name">Security / Intel Analyst</span>
+            </button>
+          </div>
+          <div id="lens-readout" class="lens-readout" aria-live="polite">
+            <p id="lens-signal" class="lens-signal"></p>
+            <div id="lens-metadata" class="lens-metadata"></div>
+          </div>
+        </div>
+      </details>
       <div class="eval-actions">
-        <a class="btn btn-primary" href="./self-check/">Check Your Own Footprint &rarr;</a>
-        <button id="copy-result-btn" class="btn btn-secondary" type="button">Copy Score Card</button>
-        <button id="next-case-btn" class="btn btn-secondary" type="button">Play Next Case &rarr;</button>
+        <button id="next-case-btn" class="btn btn-primary" type="button">Play next case</button>
+        <button id="copy-result-btn" class="btn btn-secondary" type="button">Copy result</button>
       </div>
       <p id="copy-status" class="hint copy-status" aria-live="polite"></p>
+      <section class="related-projects" aria-labelledby="related-heading">
+        <h3 id="related-heading">Tools to explore on GitHub</h3>
+        <ul>
+          <li><a href="https://github.com/kchorst/Sentinel-Plus">Sentinel+</a> screens messages for sensitive information before you send them to supported AI chats.</li>
+          <li><a href="https://github.com/kchorst/LLM-Radar">LLM Radar</a> lets you try a computer-hosted local model from your phone.</li>
+          <li><a href="https://github.com/kchorst/Ai-Chat-Navigator">AI Chat Navigator</a> helps you find and navigate conversations across supported AI chat sites.</li>
+        </ul>
+        <p><a href="https://github.com/kchorst">More projects from Kevin Horst</a></p>
+      </section>
     </section>
   </main>
 
@@ -146,6 +126,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
