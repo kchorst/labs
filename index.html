@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:;">
+  <title>Four Guesses — Behavioral Deduction &amp; Inference Risk</title>
+  <meta name="description" content="A deterministic, zero-backend reasoning game demonstrating how fragmented digital traces accumulate into identifiable behavioral profiles.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Site navigation">
+    <div class="container top-nav-inner">
+      <a class="nav-home" href="https://kchorst.com" rel="noopener">&larr; kchorst.com</a>
+      <div class="nav-links">
+        <a class="nav-link active" href="./">Four Guesses</a>
+        <a class="nav-link" href="./self-check/">Identity Self-Check</a>
+        <a class="nav-link" href="https://github.com/kchorst/labs" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">KCHORST LABS</span>
+        <h1>Four Guesses</h1>
+        <p class="subtitle">5 clues. 4 guesses. Lock in early for 100 pts/question, or reveal more clues to narrow it down.</p>
+      </div>
+      <div class="header-controls">
+        <div class="case-picker">
+          <label for="case-select">Case</label>
+          <select id="case-select" aria-label="Select puzzle case"></select>
+        </div>
+        <div class="score-pill" aria-live="polite">
+          <span class="score-label">Score</span>
+          <span id="score-value" class="score-value">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="panel clues-panel" aria-labelledby="clues-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="clues-heading">Observable Signals</h2>
+          <span id="case-meta" class="case-meta"></span>
+        </div>
+        <div class="clue-progress">
+          <span id="clue-step-label">Clue 1 of 5</span>
+          <span id="points-tier-label" class="tier-badge">100 pts / correct</span>
+        </div>
+      </div>
+
+      <ol id="clues-list" class="clues-list" aria-live="polite"></ol>
+
+      <div class="clue-actions">
+        <button id="next-clue-btn" class="btn btn-primary btn-thumb" type="button">
+          Next Clue (1/5)
+        </button>
+        <button id="reset-case-btn" class="btn btn-secondary" type="button">
+          Reset Case
+        </button>
+      </div>
+    </section>
+
+    <section class="panel questions-panel" aria-labelledby="questions-heading">
+      <div class="panel-header">
+        <h2 id="questions-heading">Four Categorical Guesses</h2>
+        <span class="hint">Answering on early clues is optional. Wrong guesses lock the question until the next clue (-5 pts).</span>
+      </div>
+
+      <div id="locked-badges" class="locked-badges" aria-live="polite"></div>
+
+      <div class="mobile-q-tabs" id="mobile-q-tabs" role="tablist" aria-label="Question selector"></div>
+
+      <div id="questions-grid" class="questions-grid"></div>
+    </section>
+
+    <section class="panel doors-panel" aria-labelledby="doors-heading">
+      <div class="panel-header">
+        <h2 id="doors-heading">Analytical Lens (Doors)</h2>
+        <span class="hint">Switch perspective to inspect what different observers extract from these signals</span>
+      </div>
+      <div class="doors-grid" role="tablist" aria-label="Perspective Lenses">
+        <button class="door-btn active" role="tab" aria-selected="true" data-door="it_auditor">
+          <span class="door-tag">Door A</span>
+          <span class="door-name">IT / Workplace Auditor</span>
+        </button>
+        <button class="door-btn" role="tab" aria-selected="false" data-door="data_profiler">
+          <span class="door-tag">Door B</span>
+          <span class="door-name">Consumer Data Profiler</span>
+        </button>
+        <button class="door-btn" role="tab" aria-selected="false" data-door="social_engineer">
+          <span class="door-tag">Door C</span>
+          <span class="door-name">Nosy Neighbor / Social Eng.</span>
+        </button>
+        <button class="door-btn" role="tab" aria-selected="false" data-door="security_analyst">
+          <span class="door-tag">Door D</span>
+          <span class="door-name">Security / Intel Analyst</span>
+        </button>
+      </div>
+      <div id="lens-readout" class="lens-readout" aria-live="polite">
+        <p id="lens-signal" class="lens-signal"></p>
+        <div id="lens-metadata" class="lens-metadata"></div>
+      </div>
+    </section>
+
+    <section id="evaluation-panel" class="panel evaluation-panel hidden" aria-labelledby="eval-heading" aria-live="polite">
+      <div class="panel-header">
+        <h2 id="eval-heading">Final Trace Evaluation</h2>
+        <span id="eval-score-badge" class="tier-badge"></span>
+      </div>
+      <div id="eval-body" class="eval-body"></div>
+      <div class="eval-actions">
+        <a class="btn btn-primary" href="./self-check/">Run Online Identity Self-Check &rarr;</a>
+        <button id="copy-result-btn" class="btn btn-secondary" type="button">Copy Result</button>
+        <button id="next-case-btn" class="btn btn-secondary" type="button">Next Case &rarr;</button>
+      </div>
+      <p id="copy-status" class="hint copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Static client-side engine &middot; Zero tracking, zero cookies, zero backend.</p>
+      <p><a href="https://kchorst.com" rel="noopener">kchorst.com</a> &middot; <a href="https://github.com/kchorst/labs" rel="noopener">Source &amp; Validator</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:;">
+  <title>Online Identity Self-Check v2 — Client-Side OSINT Audit</title>
+  <meta name="description" content="Pure client-side search dork generator and digital footprint self-audit checklist. Zero server logging, zero tracking.">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Site navigation">
+    <div class="container top-nav-inner">
+      <a class="nav-home" href="https://kchorst.com" rel="noopener">&larr; kchorst.com</a>
+      <div class="nav-links">
+        <a class="nav-link" href="../">Four Guesses</a>
+        <a class="nav-link active" href="./">Identity Self-Check</a>
+        <a class="nav-link" href="https://github.com/kchorst/labs" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">KCHORST LABS &middot; 100% CLIENT-SIDE</span>
+        <h1>Online Identity Self-Check</h1>
+        <p class="subtitle">Generate targeted search queries locally in your browser to audit what your public footprint exposes.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="panel no-print" aria-labelledby="policy-heading">
+      <div class="panel-header">
+        <h2 id="policy-heading">Self-Audit Policy &amp; Privacy Guarantee</h2>
+        <span class="tier-badge">Zero Server Logging</span>
+      </div>
+      <div class="consent-banner">
+        <p>
+          <strong>Pure Client-Side Execution:</strong> All search queries and checklist items are generated locally in your browser.
+          Nothing you type is transmitted to any server, stored in cookies, or saved to a database.
+        </p>
+        <p>
+          <strong>Self-Audit Restriction:</strong> This tool is designed strictly for personal identity self-audits.
+          Do not input third-party non-public personal information without documented consent.
+        </p>
+        <label class="consent-label">
+          <input type="checkbox" id="consent-checkbox">
+          <span>I confirm I am auditing my own public footprint (or have documented consent).</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel no-print" aria-labelledby="inputs-heading">
+      <div class="panel-header">
+        <h2 id="inputs-heading">1. Identifiers to Audit (Optional Fields)</h2>
+        <span class="hint">Fill in only what you want to check</span>
+      </div>
+      <form id="self-check-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="sc-name">Full Name or Alias</label>
+            <input id="sc-name" type="text" placeholder='e.g. Jane Doe' autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sc-handle">Primary Username / Handle</label>
+            <input id="sc-handle" type="text" placeholder="e.g. jdoe_dev" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sc-email">Email Address (or Domain)</label>
+            <input id="sc-email" type="text" placeholder="e.g. jane@example.com" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sc-location">City / Employer / Keyword</label>
+            <input id="sc-location" type="text" placeholder="e.g. Seattle" autocomplete="off">
+          </div>
+        </div>
+        <div class="clue-actions" style="margin-top: 0.9rem;">
+          <button id="generate-btn" class="btn btn-primary" type="submit" disabled>Generate Audit Queries</button>
+          <button id="clear-btn" class="btn btn-secondary" type="button">Clear Inputs</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="dorks-panel" class="panel hidden" aria-labelledby="dorks-heading" aria-live="polite">
+      <div class="panel-header">
+        <h2 id="dorks-heading">2. Generated Search Queries (Dorks)</h2>
+        <span class="hint">Click Open to run directly in DuckDuckGo, or Copy to inspect</span>
+      </div>
+      <div id="dork-list" class="dork-list"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="checklist-heading">
+      <div class="panel-header">
+        <h2 id="checklist-heading">3. Deterministic Remediation Checklist</h2>
+        <span id="checklist-progress" class="tier-badge">0 / 6 completed</span>
+      </div>
+      <div id="checklist-items" class="checklist-items"></div>
+      <div class="eval-actions no-print" style="margin-top: 1rem;">
+        <button id="copy-checklist-btn" class="btn btn-primary" type="button">Copy Checklist Summary</button>
+        <button id="print-btn" class="btn btn-secondary" type="button">Print / Save as PDF</button>
+        <a class="btn btn-secondary" href="../">Play Four Guesses &rarr;</a>
+      </div>
+      <p id="checklist-status" class="hint copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Static client-side utility &middot; Zero tracking, zero cookies, zero backend.</p>
+      <p><a href="https://kchorst.com" rel="noopener">kchorst.com</a> &middot; <a href="https://github.com/kchorst/labs" rel="noopener">Source</a></p>
+    </div>
+  </footer>
+
+  <script src="self-check.js"></script>
+</body>
+</html>

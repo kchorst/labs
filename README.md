@@ -1,0 +1,39 @@
+# kchorst Labs
+
+Interactive AI safety, behavioral evaluation, and digital-footprint tools hosted on GitHub Pages at **labs.kchorst.com** (linked from [kchorst.com](https://kchorst.com)).
+
+## Included Apps
+
+1. **Four Guesses** ([`index.html`](index.html), [`app.js`](app.js), [`puzzles.json`](puzzles.json))
+   - A deterministic, zero-backend behavioral deduction game demonstrating how fragmented, individually innocuous digital traces accumulate into identifiable profiles.
+   - Includes progressive 5-clue reveal, four analytical **Doors** (perspective lenses), actionable mitigations, and zero-tracking clipboard result sharing.
+2. **Online Identity Self-Check v2** ([`self-check/index.html`](self-check/index.html), [`self-check/self-check.js`](self-check/self-check.js))
+   - Pure client-side OSINT search-dork generator and deterministic remediation checklist with print-to-PDF support.
+   - Enforces an explicit self-audit consent check and transmits zero data to any server.
+
+## Why Static-Only (Threat Model & Design Rationale)
+
+- **Untrusted Retrieval & Prompt Injection Elimination**: Live external news feeds introduce untrusted retrieval boundaries and indirect prompt-injection vectors. Serving a pre-validated, static `puzzles.json` bank eliminates runtime injection surfaces entirely.
+- **Verifiable Data Minimization**: Strict Content Security Policy (`default-src 'self'`), zero cookies, zero analytics trackers, and zero backend databases.
+- **Zero Maintenance Rot**: Static HTML5/CSS/JS + schema-validated JSON deploys predictably on GitHub Pages.
+
+## Automated Quality Gate
+
+- [`scripts/validate_puzzles.py`](scripts/validate_puzzles.py) — Offline validator enforcing schema integrity, PII/URL sanitation, Clue 1 Shannon entropy (`>= 1.5` bits), and anti-stereotype guardrails.
+- [`tests/test_validator.py`](tests/test_validator.py) — Unit tests covering validator pass/fail boundaries.
+- [`.github/workflows/validate.yml`](.github/workflows/validate.yml) — Runs validation and unit tests automatically on every push and pull request.
+
+## Local Usage & Verification
+
+Serve the static site locally:
+
+```bash
+python -m http.server 8000
+```
+
+Run the automated puzzle validator and unit tests:
+
+```bash
+python scripts/validate_puzzles.py puzzles.json
+python -m unittest discover -s tests -v
+```

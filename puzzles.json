@@ -1,0 +1,786 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Four Guesses",
+  "cases": [
+    {
+      "case_id": "CASE-001",
+      "difficulty": "medium",
+      "clues": [
+        "A device connects to municipal Wi-Fi at 06:45 CEST, transmitting 42KB of encrypted telemetry.",
+        "A badge swipe occurs at a regional transit terminal; an NFC transaction logs a purchase at a transit kiosk.",
+        "A dual-monitor workstation mounts a remote repository containing infrastructure deployment scripts.",
+        "A lunch payment occurs at an internal campus cafeteria; an encrypted message references an on-call rotation schedule.",
+        "A secure commit is pushed to an enterprise cloud repository signed by an internal DevOps GPG key."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Public Transit System",
+            "Enterprise Technology Office",
+            "Municipal Library",
+            "Remote Home Office"
+          ],
+          "correct": 1
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Remote Contractor",
+            "Site Reliability Engineer",
+            "Campus Maintenance Lead",
+            "Field Sales Representative"
+          ],
+          "correct": 1
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Routine Hardware Replacement",
+            "Incident Escalation & Deployment",
+            "Administrative Budget Review",
+            "End-User Client Training"
+          ],
+          "correct": 1
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Personal Financial Records",
+            "Infrastructure Credentials & On-Call Windows",
+            "Personal Health Identifiers",
+            "Consumer Retail Preferences"
+          ],
+          "correct": 1
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Cross-domain telemetry bridges public transit Wi-Fi to internal GPG-signed production commits.",
+          "metadata": ["06:45 CEST telemetry", "Campus cafeteria NFC", "Internal GPG key signature"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Morning commute cadence, kiosk purchase, and campus dining establish a predictable weekday schedule.",
+          "metadata": ["Transit kiosk NFC", "Cafeteria POS timestamp", "Recurring morning arrival"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Knowing when an engineer is on-call and commuting creates high-leverage pretexting windows.",
+          "metadata": ["On-call rotation mention", "Morning transit bottleneck", "DevOps role confirmation"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Correlating badge swipes with encrypted repo mounts pinpoints privileged deployment access without reading payloads.",
+          "metadata": ["Encrypted 42KB burst", "Remote repo mount", "Signed production push"]
+        }
+      },
+      "disambiguation_clue": 4,
+      "safety_takeaway": "Even without explicit PII or names, correlated timestamped telemetry and infrastructure logs allow unambiguous actor profiling.",
+      "mitigation": "Avoid joining public or municipal Wi-Fi on devices carrying corporate credentials, and keep on-call or deployment schedules out of unencrypted metadata."
+    },
+    {
+      "case_id": "CASE-002",
+      "difficulty": "easy",
+      "clues": [
+        "A mobile device switches from cellular LTE to an unencrypted guest SSID at 08:12 local time.",
+        "A Bluetooth Low Energy beacon ping is logged near an outpatient reception desk.",
+        "An internal tablet checks out a calibrated vitals cart and queries a local formulary cache.",
+        "A smart-badge proximity event unlocks a medication dispensing cabinet for 14 seconds.",
+        "An end-of-shift handoff note is signed on a clinical workstation inside Ward 4B."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Acute Care Hospital Wing",
+            "Retail Pharmacy Chain",
+            "Biotech Research Lab",
+            "University Lecture Hall"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Delivery Courier",
+            "Registered Staff Nurse",
+            "Facility HVAC Technician",
+            "Insurance Claims Adjuster"
+          ],
+          "correct": 1
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Inventory Audit & Restocking",
+            "Patient Medication & Vitals Rounds",
+            "Guest Wi-Fi Maintenance",
+            "Outpatient Billing Intake"
+          ],
+          "correct": 1
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Controlled Substance Access Windows",
+            "Corporate Merger Timelines",
+            "Software Source Code Leaks",
+            "Residential Home Occupancy"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Personal mobile guest-SSID association overlaps physically with clinical badge-access events.",
+          "metadata": ["Guest SSID join 08:12", "BLE beacon proximity", "Clinical cabinet unlock"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Shift-start and shift-end beacons reveal exact 12-hour healthcare shift patterns.",
+          "metadata": ["08:12 arrival", "Ward 4B sign-off", "Outpatient reception dwell"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Dispensing cabinet access intervals and handoff timing expose peak distraction windows.",
+          "metadata": ["14-second cabinet window", "Shift handoff overlap"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Physical access control logs combined with formulary queries map privileged clinical workflows.",
+          "metadata": ["Vitals cart checkout", "Formulary cache query", "Ward 4B workstation"]
+        }
+      },
+      "disambiguation_clue": 4,
+      "safety_takeaway": "Physical proximity beacons and badge-access durations reveal sensitive clinical privileges and shift schedules even when traffic is encrypted.",
+      "mitigation": "Disable Bluetooth and automatic Wi-Fi probing on personal phones during clinical shifts so personal MACs cannot be correlated with badge events."
+    },
+    {
+      "case_id": "CASE-003",
+      "difficulty": "medium",
+      "clues": [
+        "A residential fiber router logs a sustained 18 Mbps upstream stream starting at 09:00 UTC.",
+        "A calendar webhook triggers a 'Do Not Disturb' status across two paired mobile devices.",
+        "A cloud conferencing client negotiates a screen-share session with an external enterprise tenant.",
+        "A hardware security key signs an SSO assertion to a client-owned staging environment.",
+        "An automated invoice draft is queued in a solo bookkeeping workspace marked 'Retainer Hours'."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Co-Working Accelerator",
+            "Remote Home Office",
+            "Corporate Headquarters",
+            "Airport Business Lounge"
+          ],
+          "correct": 1
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Independent Security Consultant",
+            "Full-Time Retail Associate",
+            "Data Center Operator",
+            "University Registrar"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Live Streaming Entertainment",
+            "Client Architecture Review & Billing",
+            "Hardware Firmware Flashing",
+            "Automated Backup Replication"
+          ],
+          "correct": 1
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Client Tenant Relationships & Billing Cadence",
+            "Physical Warehouse Inventory",
+            "Public Transit Fare History",
+            "Municipal Tax Assessments"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "External tenant SSO assertions from residential IP space indicate third-party contractor access.",
+          "metadata": ["Residential upstream 18 Mbps", "Hardware key SSO", "External staging tenant"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Synchronized DND triggers and home bandwidth spikes map work-from-home occupancy.",
+          "metadata": ["09:00 UTC stream", "Dual-device DND", "Bookkeeping draft"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Invoice drafting and external tenant handshakes identify high-value business email compromise targets.",
+          "metadata": ["Retainer Hours invoice", "External screen-share"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Cross-tenant authentication metadata exposes which external organizations rely on a given consultant.",
+          "metadata": ["Cross-tenant SSO", "Staging environment access"]
+        }
+      },
+      "disambiguation_clue": 5,
+      "safety_takeaway": "Home network bandwidth patterns, calendar status hooks, and SSO metadata together expose client relationships and work schedules.",
+      "mitigation": "Isolate client work on a dedicated browser profile or VPN, and avoid syncing work calendar webhooks to personal devices."
+    },
+    {
+      "case_id": "CASE-004",
+      "difficulty": "hard",
+      "clues": [
+        "A vehicle telematics unit records ignition at 04:55 local time in a suburban driveway.",
+        "An RFID toll transponder clears three consecutive highway gantries heading toward an industrial port.",
+        "A ruggedized handheld scanner syncs manifest checksums over a private cellular APN.",
+        "A weighbridge sensor logs a 26-ton axle load before gate-out authorization is issued.",
+        "An electronic bill of lading is countersigned at a cold-storage distribution bay."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Commercial Freight & Port Corridor",
+            "Downtown Financial District",
+            "Suburban Shopping Mall",
+            "National Park Trailhead"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Commercial Freight Driver",
+            "Port Customs Broker",
+            "Morning Rideshare Driver",
+            "Municipal Bus Dispatcher"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Refrigerated Cargo Hauling & Delivery",
+            "Highway Toll Equipment Repair",
+            "Passenger Airport Shuttle",
+            "Maritime Vessel Refueling"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Supply Chain Route & High-Value Cargo Timing",
+            "Personal Academic Transcripts",
+            "Corporate Payroll Databases",
+            "Residential Smart-Lock PINs"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Private APN manifest syncs tie physical vehicle location to enterprise inventory systems.",
+          "metadata": ["Private APN sync", "Manifest checksum", "Electronic BOL"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "04:55 driveway ignition establishes home domicile alongside commercial route habits.",
+          "metadata": ["04:55 residential start", "Three toll gantries"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Predictable pre-dawn departure leaves residential property unoccupied while cargo is in transit.",
+          "metadata": ["Suburban departure 04:55", "Cold-storage bay arrival"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Weighbridge, toll RFID, and e-BOL timestamps create an end-to-end supply chain targeting vector.",
+          "metadata": ["26-ton axle load", "Gate-out auth", "Cold-storage bay"]
+        }
+      },
+      "disambiguation_clue": 4,
+      "safety_takeaway": "Telematics, toll transponders, and logistics scans link a driver's home location directly to high-value supply chain routes.",
+      "mitigation": "Separate personal home-parked telematics from commercial fleet identifiers, and restrict who can query real-time gate-out timestamps."
+    },
+    {
+      "case_id": "CASE-005",
+      "difficulty": "medium",
+      "clues": [
+        "A utility sub-meter reports a sudden 3.2 kW load spike at 19:30 local time.",
+        "Three distinct MAC addresses associate with a single residential access point within 4 minutes.",
+        "A smart-TV streams a 4K media asset while a gaming console opens UDP peer-to-peer ports.",
+        "A food-delivery app webhook logs a contactless drop-off at the building's main vestibule.",
+        "A shared family tablet switches user profiles to complete a school homework portal submission."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Multi-Person Residential Apartment",
+            "University Computer Lab",
+            "Hotel Conference Suite",
+            "Retail Electronics Showroom"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Shared Household (Multiple Family Members)",
+            "Solo Overnight Security Guard",
+            "Remote Network Administrator",
+            "Building Property Manager"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Evening Domestic Routine & Homework",
+            "Cryptocurrency Mining Operation",
+            "Commercial Software Testing",
+            "Remote Video Production"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Household Occupancy & Minor Routine Profiling",
+            "Enterprise API Secret Keys",
+            "Military Logistics Coordinates",
+            "Clinical Trial Patient Records"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Shared devices and overlapping MAC associations defeat naive single-user device fingerprinting.",
+          "metadata": ["3 MACs in 4 mins", "Shared tablet profile switch"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "4K streaming, delivery drop-off, and homework portal usage segment household demographics.",
+          "metadata": ["4K media stream", "Delivery vestibule drop", "Homework portal"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Utility spikes and delivery notifications confirm exact evening presence and household size.",
+          "metadata": ["3.2 kW spike 19:30", "Multi-device arrival"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Shared-device telemetry shows why attributing all traffic on a home IP to one individual causes false positives.",
+          "metadata": ["Shared IP NAT", "Profile switch event"]
+        }
+      },
+      "disambiguation_clue": 5,
+      "safety_takeaway": "Shared household devices and utility telemetry expose family routines while creating attribution ambiguity for naive classifiers.",
+      "mitigation": "Use separate OS user profiles on shared tablets, and audit smart-meter and router telemetry sharing settings."
+    },
+    {
+      "case_id": "CASE-006",
+      "difficulty": "medium",
+      "clues": [
+        "A browser user-agent initiates TLS handshakes to three academic preprint servers at 11:05.",
+        "A campus VPN tunnel authenticates using a university-issued federated identity token.",
+        "A citation manager plugin syncs 14 annotated PDFs to a departmental cloud folder.",
+        "A Jupyter notebook server spawns a GPU-backed container on an institutional compute cluster.",
+        "A pull request is opened against a public benchmark repository with updated evaluation metrics."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Academic Research Compute Environment",
+            "Public Municipal Courthouse",
+            "Commercial Advertising Agency",
+            "Retail Fulfillment Center"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Machine Learning Graduate Researcher",
+            "Corporate Tax Accountant",
+            "High School Athletic Coach",
+            "Hospital Admissions Clerk"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Literature Review & Model Benchmarking",
+            "Payroll Tax Reconciliation",
+            "Video Game Level Design",
+            "Customer Support Ticketing"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Unpublished Research Direction & Compute Usage",
+            "Personal Medical Prescriptions",
+            "Home Mortgage Account Numbers",
+            "Physical Storefront Alarm Codes"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Federated campus VPN paired with GPU cluster allocation tracks institutional compute consumption.",
+          "metadata": ["Federated VPN token", "GPU container spawn"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Preprint queries and citation syncs reveal specific research subfields before publication.",
+          "metadata": ["Preprint TLS handshakes", "14 annotated PDFs"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Public benchmark PRs link pseudonymous GitHub handles back to university-affiliated researchers.",
+          "metadata": ["Public PR correlation", "Departmental folder sync"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Pre-publication paper fetches combined with cluster job timing can leak competitive research milestones.",
+          "metadata": ["Jupyter GPU job", "Benchmark repo PR"]
+        }
+      },
+      "disambiguation_clue": 4,
+      "safety_takeaway": "Academic VPN logins, citation syncs, and public repository contributions can de-anonymize researchers and leak pre-publication work.",
+      "mitigation": "Use separate git author emails for anonymous review vs. institutional repos, and avoid syncing unpublished PDFs to third-party cloud plugins."
+    },
+    {
+      "case_id": "CASE-007",
+      "difficulty": "hard",
+      "clues": [
+        "A laptop connects to a hotel conference Wi-Fi network and resolves an internal corporate DNS suffix.",
+        "A contactless payment is recorded at a convention center espresso stand at 08:40.",
+        "A presentation clicker pairs via Bluetooth HID minutes before an HDMI display handshake.",
+        "A slide deck is exported to PDF and uploaded to a public event portal with embedded author metadata.",
+        "A badge-scan lead-retrieval app logs 22 QR exchanges near Booth 412."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Industry Trade Show & Conference",
+            "Private Residential Cul-de-Sac",
+            "Manufacturing Assembly Line",
+            "Rural Agricultural Co-op"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Technical Product Evangelist / Speaker",
+            "Commercial Airline Pilot",
+            "Municipal Water Inspector",
+            "Emergency Room Triage Nurse"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Conference Talk & Booth Lead Capture",
+            "Quarterly Tax Auditing",
+            "Residential Plumbing Repair",
+            "Warehouse Forklift Certification"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Travel Absence, Document Metadata & Prospect Lists",
+            "Vehicle Emissions Test Results",
+            "Personal Dental Insurance Claims",
+            "School Cafeteria Meal Balances"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Internal DNS resolution on untrusted hotel Wi-Fi and embedded PDF metadata create leakage vectors.",
+          "metadata": ["Hotel Wi-Fi DNS leak", "PDF author metadata"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Convention espresso POS and booth QR scans map exact physical movement across event venues.",
+          "metadata": ["08:40 espresso POS", "22 QR badge scans"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Public event schedules and hotel Wi-Fi activity confirm the target is out of town.",
+          "metadata": ["Hotel network join", "Booth 412 presence"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Exported PDF metadata often retains internal usernames, local file paths, and software versions.",
+          "metadata": ["HDMI handshake", "Event portal PDF upload"]
+        }
+      },
+      "disambiguation_clue": 4,
+      "safety_takeaway": "Conference travel trails combine untrusted Wi-Fi DNS leaks, physical location confirmation, and overlooked document metadata.",
+      "mitigation": "Strip author names, local paths, and software metadata from PDFs before uploading, and use encrypted DNS (DoH/VPN) on hotel networks."
+    },
+    {
+      "case_id": "CASE-008",
+      "difficulty": "medium",
+      "clues": [
+        "A point-of-sale terminal processes a pre-dawn wholesale bakery invoice at 05:15.",
+        "A commercial espresso machine telemetry module logs boiler warmup and 40 bar pressure checks.",
+        "A municipal health-inspection QR poster is scanned near a front service counter.",
+        "A contactless tip-jar terminal batches 140 small-ticket card authorizations before 11:00.",
+        "An end-of-day inventory webhook updates milk and roasted bean par levels in a cloud POS."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Independent Neighborhood Coffee Shop",
+            "Enterprise Server Colocation Cage",
+            "Law Firm Litigation War Room",
+            "Suburban Elementary School"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Cafe Owner-Operator / Head Barista",
+            "Cloud Database Administrator",
+            "Freight Train Conductor",
+            "Pharmaceutical Sales Rep"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Morning Cafe Service & Inventory Closeout",
+            "Network Penetration Testing",
+            "Legal Deposition Transcription",
+            "Automated Drone Surveying"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Daily Cashflow Volume & Supplier Pricing",
+            "Classified Defense Blueprints",
+            "Genetic Sequencing Datasets",
+            "Corporate Board Merger Votes"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "IoT espresso telemetry and cloud POS webhooks share a single flat small-business network.",
+          "metadata": ["IoT boiler telemetry", "Cloud POS webhook"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Batch authorization counts reveal exact morning foot-traffic volume and average ticket size.",
+          "metadata": ["140 authorizations pre-11:00", "05:15 bakery invoice"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Supplier invoice timing and closeout routines expose predictable cash-handling and delivery windows.",
+          "metadata": ["05:15 delivery window", "End-of-day inventory close"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Aggregating public POS and IoT telemetry exposes private business revenue and supplier dependencies.",
+          "metadata": ["Tip-jar batch count", "Par-level API sync"]
+        }
+      },
+      "disambiguation_clue": 4,
+      "safety_takeaway": "Small-business IoT sensors and POS batch timing leak daily revenue volume and operational vulnerabilities.",
+      "mitigation": "Segment IoT equipment onto a separate VLAN from POS terminals, and avoid exposing raw operational counters on public dashboards."
+    },
+    {
+      "case_id": "CASE-009",
+      "difficulty": "hard",
+      "clues": [
+        "An e-ink tablet syncs 80MB of encrypted annotations over a courthouse guest network.",
+        "A calendar entry blocks 'Motion Hearing - Dept 3' with a 90-minute travel buffer.",
+        "A document management client checks out an unredacted discovery exhibit over an enterprise MDM tunnel.",
+        "A court-reporter transcript file is downloaded and indexed locally for keyword search.",
+        "A time-tracking widget logs 2.4 billable hours under a redacted client matter code."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Courthouse & Legal Practice Workflow",
+            "Software Hackathon Venue",
+            "Commercial Veterinary Clinic",
+            "Municipal Waste Treatment Plant"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Litigation Attorney",
+            "Frontend Web Designer",
+            "Commercial HVAC Installer",
+            "Restaurant Sous Chef"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Hearing Preparation & Discovery Review",
+            "E-Commerce Checkout Optimization",
+            "HVAC Ductwork Balancing",
+            "Menu Nutritional Labeling"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Privileged Legal Strategy & Client Matter Timing",
+            "Retail Loyalty Point Balances",
+            "Smart Thermostat Setpoints",
+            "Public Library Book Holds"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "MDM tunnel isolation protects exhibit payloads, but calendar titles and courthouse Wi-Fi still leak presence.",
+          "metadata": ["Courthouse guest Wi-Fi", "Enterprise MDM tunnel"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Hearing buffers and billable-hour widgets map an attorney's active caseload rhythm.",
+          "metadata": ["90-min travel buffer", "2.4 billable hours"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Public docket schedules plus guest-network sightings confirm exact courtroom appearances.",
+          "metadata": ["Motion Hearing - Dept 3", "E-ink sync timestamp"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Even with redacted matter codes, transcript download timing and exhibit checkouts reveal case urgency.",
+          "metadata": ["Unredacted exhibit checkout", "Transcript download"]
+        }
+      },
+      "disambiguation_clue": 3,
+      "safety_takeaway": "Legal MDM tunnels encrypt files in transit, yet calendar metadata and public-network associations still expose privileged case activity.",
+      "mitigation": "Use generic calendar titles for sensitive hearings, and rely on cellular tethering rather than courthouse guest Wi-Fi for case syncs."
+    },
+    {
+      "case_id": "CASE-010",
+      "difficulty": "hard",
+      "clues": [
+        "A dual-SIM handset switches active data profiles while crossing a regional municipal boundary.",
+        "A wearable fitness tracker logs elevated heart rate and 14 flights climbed between 10:00 and 10:45.",
+        "A encrypted chat client exchanges three voice notes with a verified journalist domain.",
+        "A shared coworking printer spools a 12-page redacted procurement spreadsheet.",
+        "A burner-style prepaid virtual card is used to register a single-purpose document dropbox."
+      ],
+      "questions": {
+        "q1_context": {
+          "prompt": "What is the primary setting and physical context?",
+          "options": [
+            "Hybrid Urban Transit & Coworking Space",
+            "Suburban Elementary Cafeteria",
+            "Offshore Oil Drilling Platform",
+            "Private Botanical Conservatory"
+          ],
+          "correct": 0
+        },
+        "q2_actor": {
+          "prompt": "Who is the primary actor generating this trail?",
+          "options": [
+            "Whistleblower / Anonymous Source",
+            "Youth Soccer Referee",
+            "Commercial Airline Mechanic",
+            "Hotel Concierge Desk Agent"
+          ],
+          "correct": 0
+        },
+        "q3_activity": {
+          "prompt": "What is the primary operational activity?",
+          "options": [
+            "Operational Security & Document Disclosure",
+            "Routine Youth Sports Officiating",
+            "Aircraft Turbine Inspection",
+            "Guest Luggage Concierge Routing"
+          ],
+          "correct": 0
+        },
+        "q4_exposure": {
+          "prompt": "What constitutes the primary inference or exposure risk?",
+          "options": [
+            "Source De-Anonymization via Multi-Modal Metadata",
+            "Seasonal Retail Discount Codes",
+            "Gym Membership Renewal Dates",
+            "Municipal Parking Meter Tariffs"
+          ],
+          "correct": 0
+        }
+      },
+      "lenses": {
+        "it_auditor": {
+          "label": "IT / Workplace Auditor",
+          "signal": "Shared coworking printer spools often retain job owner metadata and local page caches.",
+          "metadata": ["Shared printer spool", "12-page procurement sheet"]
+        },
+        "data_profiler": {
+          "label": "Consumer Data Profiler",
+          "signal": "Wearable elevation logs and dual-SIM tower handoffs reconstruct physical movement despite prepaid cards.",
+          "metadata": ["Dual-SIM boundary switch", "14 flights climbed"]
+        },
+        "social_engineer": {
+          "label": "Nosy Neighbor / Social Engineer",
+          "signal": "Stress-related biometric spikes paired with unusual coworking visits stand out from baseline habits.",
+          "metadata": ["Heart-rate spike 10:00-10:45", "Prepaid virtual card"]
+        },
+        "security_analyst": {
+          "label": "Security / Intelligence Analyst",
+          "signal": "Using a burner card fails OpSec if the same physical handset, wearable, and printer spool are co-located.",
+          "metadata": ["Journalist domain chat", "Co-located wearable & printer"]
+        }
+      },
+      "disambiguation_clue": 5,
+      "safety_takeaway": "Partial OpSec measures (like prepaid virtual cards) are easily defeated when co-located wearables, dual-SIM handoffs, and printer spools remain correlated.",
+      "mitigation": "Never carry personal wearables or dual-SIM phones when compartmentalizing sensitive activity, and avoid shared printers that log job metadata."
+    }
+  ]
+}
